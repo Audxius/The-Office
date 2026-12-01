@@ -1,0 +1,278 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Fonts/DejaVuSansMono.ttf" id="Mono"]
+
+[node name="PlasmaDesktop" type="Control"]
+mouse_filter = 2
+
+[node name="Wallpaper" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 196.0
+mouse_filter = 2
+color = Color(0.13, 0.21, 0.35, 1)
+
+[node name="WallpaperBlue" type="Polygon2D" parent="."]
+color = Color(0.16, 0.32, 0.48, 1)
+polygon = PackedVector2Array(0, 128, 109, 36, 235, 0, 320, 0, 320, 196, 0, 196)
+
+[node name="WallpaperFold" type="Polygon2D" parent="."]
+color = Color(0.29, 0.27, 0.43, 1)
+polygon = PackedVector2Array(212, 0, 320, 0, 320, 112)
+
+[node name="Timesheet" type="ColorRect" parent="."]
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 266.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.83, 0.89, 0.86, 1)
+
+[node name="TitleBar" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 255.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.13, 0.37, 0.28, 1)
+
+[node name="Title" type="Label" parent="Timesheet"]
+offset_left = 6.0
+offset_top = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 0.95, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 11
+text = "Weekly timesheet"
+
+[node name="ColumnHeaders" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 18.0
+offset_right = 255.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.55, 0.70, 0.63, 1)
+
+[node name="Date" type="Label" parent="Timesheet"]
+offset_left = 8.0
+offset_top = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.10, 0.24, 0.19, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "Date     In     Out    Hours"
+
+[node name="Row1" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 33.0
+offset_right = 255.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.89, 0.93, 0.89, 1)
+
+[node name="Hours1" type="Label" parent="Timesheet"]
+offset_left = 8.0
+offset_top = 34.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.31, 0.26, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "MON     08:04  18:47  10.7"
+
+[node name="Row2" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 47.0
+offset_right = 255.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.75, 0.83, 0.79, 1)
+
+[node name="Hours2" type="Label" parent="Timesheet"]
+offset_left = 8.0
+offset_top = 48.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.31, 0.26, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "TUE     07:54  19:16  11.4"
+
+[node name="Row3" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 61.0
+offset_right = 255.0
+offset_bottom = 74.0
+mouse_filter = 2
+color = Color(0.89, 0.93, 0.89, 1)
+
+[node name="Hours3" type="Label" parent="Timesheet"]
+offset_left = 8.0
+offset_top = 62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.31, 0.26, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "WED     08:12  20:05  11.9"
+
+[node name="Row4" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 75.0
+offset_right = 255.0
+offset_bottom = 88.0
+mouse_filter = 2
+color = Color(0.75, 0.83, 0.79, 1)
+
+[node name="Hours4" type="Label" parent="Timesheet"]
+offset_left = 8.0
+offset_top = 76.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.31, 0.26, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "THU     08:03  18:58  10.9"
+
+[node name="Row5" type="ColorRect" parent="Timesheet"]
+offset_left = 0.0
+offset_top = 89.0
+offset_right = 255.0
+offset_bottom = 102.0
+mouse_filter = 2
+color = Color(0.89, 0.93, 0.89, 1)
+
+[node name="Hours5" type="Label" parent="Timesheet"]
+offset_left = 8.0
+offset_top = 90.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.31, 0.26, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "FRI     07:59   --     --"
+
+[node name="TableLine1" type="ColorRect" parent="Timesheet"]
+offset_left = 56.0
+offset_top = 31.0
+offset_right = 57.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.42, 0.56, 0.49, 1)
+
+[node name="TableLine2" type="ColorRect" parent="Timesheet"]
+offset_left = 100.0
+offset_top = 31.0
+offset_right = 101.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.42, 0.56, 0.49, 1)
+
+[node name="TableLine3" type="ColorRect" parent="Timesheet"]
+offset_left = 147.0
+offset_top = 31.0
+offset_right = 148.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.42, 0.56, 0.49, 1)
+
+[node name="TableLine4" type="ColorRect" parent="Timesheet"]
+offset_left = 197.0
+offset_top = 31.0
+offset_right = 198.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.42, 0.56, 0.49, 1)
+
+[node name="Konsole" type="ColorRect" parent="."]
+offset_left = 201.0
+offset_top = 109.0
+offset_right = 310.0
+offset_bottom = 169.0
+mouse_filter = 2
+color = Color(0.089, 0.12, 0.16, 1)
+
+[node name="TerminalTitleBar" type="ColorRect" parent="Konsole"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 109.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.19, 0.24, 0.28, 1)
+
+[node name="TerminalTitle" type="Label" parent="Konsole"]
+offset_left = 4.0
+offset_top = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.67, 0.72, 0.75, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 7
+text = "Konsole"
+
+[node name="Command" type="Label" parent="Konsole"]
+offset_left = 5.0
+offset_top = 13.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.59, 0.70, 0.77, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "❯ fastfetch"
+
+[node name="ArchVersion" type="Label" parent="Konsole"]
+offset_left = 20.0
+offset_top = 25.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.52, 0.73, 0.88, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 8
+text = "Arch Linux"
+
+[node name="Prompt" type="Label" parent="Konsole"]
+offset_left = 5.0
+offset_top = 43.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.45, 0.57, 0.61, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 7
+text = "i use arch btw"
+
+[node name="ArchMark" type="Polygon2D" parent="."]
+color = Color(0.25, 0.53, 0.71, 1)
+polygon = PackedVector2Array(212, 130, 205, 143, 211, 140, 213, 136, 216, 142, 221, 143, 216, 135)
+
+[node name="Panel" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 178.0
+offset_right = 320.0
+offset_bottom = 196.0
+mouse_filter = 2
+color = Color(0.085, 0.12, 0.17, 1)
+
+[node name="Launcher" type="ColorRect" parent="Panel"]
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 19.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.23, 0.50, 0.68, 1)
+
+[node name="ActiveWindow" type="ColorRect" parent="Panel"]
+offset_left = 28.0
+offset_top = 3.0
+offset_right = 56.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.22, 0.32, 0.38, 1)
+
+[node name="TerminalTask" type="ColorRect" parent="Panel"]
+offset_left = 61.0
+offset_top = 3.0
+offset_right = 75.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.16, 0.24, 0.34, 1)
+
+[node name="Clock" type="Label" parent="Panel"]
+offset_left = 273.0
+offset_top = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71, 0.76, 0.77, 1)
+theme_override_fonts/font = ExtResource("Mono")
+theme_override_font_sizes/font_size = 12
+text = "23:59"

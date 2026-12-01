@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.064, 0.102, 0.107, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="TubeDiffuser"]
+albedo_color = Color(0.11, 0.18, 0.19, 1)
+emission_enabled = true
+emission = Color(0.60, 0.78, 0.77, 1)
+emission_energy_multiplier = 0.95
+
+[sub_resource type="BoxMesh" id="MeshCeilingFixture"]
+material = SubResource("Frame")
+size = Vector3(1.68, 0.13, 0.35)
+
+[sub_resource type="BoxMesh" id="MeshPracticalTube"]
+material = SubResource("TubeDiffuser")
+size = Vector3(1.54, 0.025, 0.053)
+
+[node name="CeilingFixture" type="Node3D"]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+mesh = SubResource("MeshCeilingFixture")
+
+[node name="Tube1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.074, -0.065)
+mesh = SubResource("MeshPracticalTube")
+
+[node name="Tube2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.074, 0.065)
+mesh = SubResource("MeshPracticalTube")
+
+[node name="LightPool" type="SpotLight3D" parent="."]
+position = Vector3(0, -0.16, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(0.52, 0.70, 0.68, 1)
+light_energy = 0.61
+spot_range = 4.0
+spot_attenuation = 1.4
+spot_angle = 48.0
+spot_angle_attenuation = 1.25
+
+[node name="FlickerTimer" type="Timer" parent="."]
+one_shot = true
