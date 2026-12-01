@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/OfficeMonitor.gdshader" id="monitor"]
+
+[sub_resource type="StandardMaterial3D" id="Graphite"]
+albedo_color = Color(0.075, 0.108, 0.122, 1)
+roughness = 0.59
+
+[sub_resource type="StandardMaterial3D" id="Aluminum"]
+albedo_color = Color(0.24, 0.29, 0.31, 1)
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="Key"]
+albedo_color = Color(0.26, 0.31, 0.32, 1)
+roughness = 0.75
+
+[sub_resource type="ShaderMaterial" id="DisplayPixels"]
+shader = ExtResource("monitor")
+
+[sub_resource type="BoxMesh" id="MeshStandFoot"]
+material = SubResource("Graphite")
+size = Vector3(0.32, 0.026, 0.225)
+
+[sub_resource type="BoxMesh" id="MeshStandNeck"]
+material = SubResource("Aluminum")
+size = Vector3(0.055, 0.242, 0.062)
+
+[sub_resource type="BoxMesh" id="MeshHousing"]
+material = SubResource("Graphite")
+size = Vector3(1.01, 0.6, 0.061)
+
+[sub_resource type="QuadMesh" id="MeshScreen"]
+material = SubResource("DisplayPixels")
+size = Vector2(0.958, 0.548)
+
+[sub_resource type="BoxMesh" id="MeshMiniPC"]
+material = SubResource("Aluminum")
+size = Vector3(0.23, 0.095, 0.23)
+
+[sub_resource type="BoxMesh" id="MeshKeyboard"]
+material = SubResource("Graphite")
+size = Vector3(0.64, 0.028, 0.19)
+
+[sub_resource type="BoxMesh" id="MeshWorkstationKey"]
+material = SubResource("Key")
+size = Vector3(0.05, 0.013, 0.046)
+
+[sub_resource type="BoxMesh" id="MeshMouse"]
+material = SubResource("Graphite")
+size = Vector3(0.106, 0.051, 0.15)
+
+[node name="PC" type="Node3D"]
+
+[node name="Monitor" type="Node3D" parent="."]
+position = Vector3(0.26, 0, -0.13)
+
+[node name="StandFoot" type="MeshInstance3D" parent="Monitor"]
+position = Vector3(0, 0.016, 0)
+mesh = SubResource("MeshStandFoot")
+
+[node name="StandNeck" type="MeshInstance3D" parent="Monitor"]
+position = Vector3(0, 0.132, -0.04)
+mesh = SubResource("MeshStandNeck")
+
+[node name="Housing" type="MeshInstance3D" parent="Monitor"]
+position = Vector3(0, 0.4, -0.075)
+mesh = SubResource("MeshHousing")
+
+[node name="Screen" type="MeshInstance3D" parent="Monitor"]
+position = Vector3(0, 0.405, -0.041)
+mesh = SubResource("MeshScreen")
+
+[node name="ScreenGlow" type="SpotLight3D" parent="Monitor"]
+position = Vector3(0, 0.365, 0.015)
+rotation_degrees = Vector3(-50, 162, 0)
+light_color = Color(0.59, 0.86, 0.83, 1)
+light_energy = 9.0
+spot_range = 1.65
+spot_attenuation = 1.25
+spot_angle = 55.0
+spot_angle_attenuation = 1.35
+
+[node name="MiniPC" type="MeshInstance3D" parent="."]
+position = Vector3(0.62, 0.054, 0.045)
+mesh = SubResource("MeshMiniPC")
+
+[node name="Keyboard" type="MeshInstance3D" parent="."]
+position = Vector3(0.14, 0.018, 0.24)
+mesh = SubResource("MeshKeyboard")
+
+[node name="Keycaps" type="Node3D" parent="."]
+
+[node name="Key1_1" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.132, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_2" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.067, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_3" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.002, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_4" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.063, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_5" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.128, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_6" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.193, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_7" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.258, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_8" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.323, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key1_9" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.388, 0.037, 0.18)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_1" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.132, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_2" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.067, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_3" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.002, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_4" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.063, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_5" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.128, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_6" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.193, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_7" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.258, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_8" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.323, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key2_9" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.388, 0.037, 0.235)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_1" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.132, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_2" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.067, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_3" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(-0.002, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_4" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.063, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_5" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.128, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_6" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.193, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_7" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.258, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_8" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.323, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Key3_9" type="MeshInstance3D" parent="Keycaps"]
+position = Vector3(0.388, 0.037, 0.29)
+mesh = SubResource("MeshWorkstationKey")
+
+[node name="Mouse" type="MeshInstance3D" parent="."]
+position = Vector3(0.61, 0.029, 0.24)
+mesh = SubResource("MeshMouse")
