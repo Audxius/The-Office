@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal finished
+
 @onready var spoken_text: Label = $TextBoxContainer/TextureRect/MarginContainer/VBoxContainer/SpokenText
 @onready var character_name: Label = $TextBoxContainer/TextureRect/MarginContainer/VBoxContainer/CharacterName
 @onready var sfx: AudioStreamPlayer2D = $Voice
@@ -44,7 +46,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	match current_state:
 		State.READING:
 			get_viewport().set_input_as_handled()
-			text_tween.stop()
+			if not text_tween or not text_tween.is_running():
+				return
+			text_tween.kill()
 			spoken_text.visible_ratio=1
 			change_state(State.FINISHED)
 			select.play()
@@ -54,6 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			select.play()
 			if len(text_queue) == 0:
 				hide_textbox()
+				finished.emit()
 				
 
 func queue_text(text):
@@ -85,8 +90,7 @@ func display_text():
 	text_tween = create_tween()
 	spoken_text.visible_ratio=0
 	text_tween.tween_property(spoken_text,"visible_ratio",1,len(next_text)*CHAR_READ_RATE)
-	await text_tween.finished
-	change_state(State.FINISHED)
+	text_tween.tween_callback(change_state.bind(State.FINISHED))
 
 # Puts the "more text" arrow right after the last word on the page
 func place_indicator():
@@ -110,6 +114,6 @@ func play_sfx(length):
 	for x in range(length):
 		if current_state == State.READING:
 			sfx.play()
-		elif current_state == State.FINISHED:
+		else:
 			break
 		await get_tree().create_timer(CHAR_READ_RATE).timeout

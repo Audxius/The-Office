@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.18, 0.228, 0.22, 1)
+roughness = 0.66
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.48, 0.29, 0.15, 1)
+roughness = 0.73
+
+[sub_resource type="StandardMaterial3D" id="OakEdge"]
+albedo_color = Color(0.27, 0.16, 0.098, 1)
+roughness = 0.71
+
+[sub_resource type="BoxMesh" id="MeshTop"]
+material = SubResource("Oak")
+size = Vector3(2.68, 0.12, 1.39)
+
+[sub_resource type="BoxMesh" id="MeshFrontApron"]
+material = SubResource("OakEdge")
+size = Vector3(2.68, 0.14, 0.1)
+
+[sub_resource type="BoxMesh" id="MeshBackApron"]
+material = SubResource("OakEdge")
+size = Vector3(2.68, 0.13, 0.09)
+
+[sub_resource type="BoxMesh" id="MeshFrontLeg"]
+material = SubResource("Steel")
+size = Vector3(0.11, 0.96, 0.11)
+
+[sub_resource type="BoxMesh" id="MeshBrace"]
+material = SubResource("Steel")
+size = Vector3(0.09, 0.07, 1.12)
+
+[node name="WorkTable" type="Node3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.016, 0)
+mesh = SubResource("MeshTop")
+
+[node name="FrontApron" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.949, 0.65)
+mesh = SubResource("MeshFrontApron")
+
+[node name="BackApron" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.948, -0.65)
+mesh = SubResource("MeshBackApron")
+
+[node name="LeftLegs" type="Node3D" parent="."]
+position = Vector3(-1.12, 0, 0)
+
+[node name="FrontLeg" type="MeshInstance3D" parent="LeftLegs"]
+position = Vector3(0, 0.48, 0.56)
+mesh = SubResource("MeshFrontLeg")
+
+[node name="BackLeg" type="MeshInstance3D" parent="LeftLegs"]
+position = Vector3(0, 0.48, -0.56)
+mesh = SubResource("MeshFrontLeg")
+
+[node name="Brace" type="MeshInstance3D" parent="LeftLegs"]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("MeshBrace")
+
+[node name="RightLegs" type="Node3D" parent="."]
+position = Vector3(1.12, 0, 0)
+
+[node name="FrontLeg" type="MeshInstance3D" parent="RightLegs"]
+position = Vector3(0, 0.48, 0.56)
+mesh = SubResource("MeshFrontLeg")
+
+[node name="BackLeg" type="MeshInstance3D" parent="RightLegs"]
+position = Vector3(0, 0.48, -0.56)
+mesh = SubResource("MeshFrontLeg")
+
+[node name="Brace" type="MeshInstance3D" parent="RightLegs"]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("MeshBrace")

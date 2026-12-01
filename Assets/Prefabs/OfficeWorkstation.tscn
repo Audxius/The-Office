@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficePC.tscn" id="pc"]
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.064, 0.102, 0.107, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.18, 0.228, 0.22, 1)
+roughness = 0.66
+
+[sub_resource type="StandardMaterial3D" id="OakEdge"]
+albedo_color = Color(0.27, 0.16, 0.098, 1)
+roughness = 0.71
+
+[sub_resource type="StandardMaterial3D" id="Graphite"]
+albedo_color = Color(0.075, 0.108, 0.122, 1)
+roughness = 0.59
+
+[sub_resource type="StandardMaterial3D" id="Cushion"]
+albedo_color = Color(0.14, 0.24, 0.25, 1)
+roughness = 0.93
+
+[sub_resource type="BoxMesh" id="MeshSeat"]
+material = SubResource("Cushion")
+size = Vector3(0.62, 0.1, 0.53)
+
+[sub_resource type="BoxMesh" id="MeshBackRest"]
+material = SubResource("Cushion")
+size = Vector3(0.64, 0.67, 0.085)
+
+[sub_resource type="CylinderMesh" id="MeshChairLift"]
+material = SubResource("Frame")
+top_radius = 0.056
+bottom_radius = 0.063
+height = 0.46
+radial_segments = 18
+
+[sub_resource type="BoxMesh" id="MeshWheelBaseX"]
+material = SubResource("Frame")
+size = Vector3(0.69, 0.065, 0.09)
+
+[sub_resource type="BoxMesh" id="MeshWheelBaseZ"]
+material = SubResource("Frame")
+size = Vector3(0.09, 0.065, 0.65)
+
+[sub_resource type="BoxMesh" id="MeshSideDeskTop"]
+material = SubResource("OakEdge")
+size = Vector3(1.85, 0.1, 0.78)
+
+[sub_resource type="BoxMesh" id="MeshSideSupport"]
+material = SubResource("Steel")
+size = Vector3(0.11, 0.88, 0.7)
+
+[sub_resource type="BoxMesh" id="MeshSidePedestal"]
+material = SubResource("Graphite")
+size = Vector3(0.42, 0.88, 0.72)
+
+[sub_resource type="BoxMesh" id="MeshSideDrawer1"]
+material = SubResource("Steel")
+size = Vector3(0.36, 0.21, 0.03)
+
+[sub_resource type="BoxMesh" id="MeshSuspendedDrawer"]
+material = SubResource("Steel")
+size = Vector3(0.54, 0.13, 0.57)
+
+[node name="Workstation" type="Node3D"]
+
+[node name="Desktop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.89, 0)
+mesh = SubResource("MeshSideDeskTop")
+
+[node name="Support" type="MeshInstance3D" parent="."]
+position = Vector3(-0.8, 0.44, 0)
+mesh = SubResource("MeshSideSupport")
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+position = Vector3(0.68, 0.44, 0)
+mesh = SubResource("MeshSidePedestal")
+
+[node name="Drawer1" type="MeshInstance3D" parent="."]
+position = Vector3(0.68, 0.3, 0.368)
+mesh = SubResource("MeshSideDrawer1")
+
+[node name="Drawer2" type="MeshInstance3D" parent="."]
+position = Vector3(0.68, 0.57, 0.368)
+mesh = SubResource("MeshSideDrawer1")
+
+[node name="SuspendedDrawer" type="MeshInstance3D" parent="."]
+position = Vector3(-0.38, 0.79, -0.025)
+mesh = SubResource("MeshSuspendedDrawer")
+
+[node name="PC" parent="." instance=ExtResource("pc")]
+position = Vector3(0, 0.94, 0)
+
+[node name="Chair" type="Node3D" parent="."]
+position = Vector3(0.10, 0, 0.90)
+
+[node name="Seat" type="MeshInstance3D" parent="Chair"]
+position = Vector3(0, 0.53, 0)
+mesh = SubResource("MeshSeat")
+
+[node name="BackRest" type="MeshInstance3D" parent="Chair"]
+position = Vector3(0, 0.94, 0.26)
+mesh = SubResource("MeshBackRest")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="ChairLift" type="MeshInstance3D" parent="Chair"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("MeshChairLift")
+
+[node name="WheelBaseX" type="MeshInstance3D" parent="Chair"]
+position = Vector3(0, 0.083, 0)
+mesh = SubResource("MeshWheelBaseX")
+
+[node name="WheelBaseZ" type="MeshInstance3D" parent="Chair"]
+position = Vector3(0, 0.083, 0)
+mesh = SubResource("MeshWheelBaseZ")

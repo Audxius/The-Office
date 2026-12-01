@@ -1,0 +1,277 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficeWorkstation.tscn" id="workstation"]
+
+[sub_resource type="StandardMaterial3D" id="Carpet"]
+albedo_color = Color(0.14, 0.2, 0.23, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="CarpetSeam"]
+albedo_color = Color(0.105, 0.15, 0.18, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Aisle"]
+albedo_color = Color(0.23, 0.3, 0.32, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Wall"]
+albedo_color = Color(0.37, 0.42, 0.4, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.09, 0.16, 0.18, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Ceiling"]
+albedo_color = Color(0.22, 0.28, 0.29, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.12, 0.17, 0.19, 1)
+roughness = 0.87
+
+[sub_resource type="BoxMesh" id="Carpet0"]
+size = Vector3(12, 0.24, 16)
+material = SubResource("Carpet")
+
+[sub_resource type="BoxMesh" id="Aisle1"]
+size = Vector3(2.6, 0.02, 16)
+material = SubResource("Aisle")
+
+[sub_resource type="BoxMesh" id="CarpetSeam2"]
+size = Vector3(2.6, 0.004, 0.014)
+material = SubResource("CarpetSeam")
+
+[sub_resource type="BoxMesh" id="Ceiling3"]
+size = Vector3(12, 0.18, 16)
+material = SubResource("Ceiling")
+
+[sub_resource type="BoxMesh" id="Wall4"]
+size = Vector3(12, 4, 0.2)
+material = SubResource("Wall")
+
+[sub_resource type="BoxMesh" id="Trim5"]
+size = Vector3(12, 1.08, 0.12)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="Wall6"]
+size = Vector3(0.2, 4, 16)
+material = SubResource("Wall")
+
+[sub_resource type="BoxMesh" id="Trim7"]
+size = Vector3(0.12, 0.3, 16)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="Metal11"]
+size = Vector3(1.2, 1.44, 0.85)
+material = SubResource("Metal")
+
+[sub_resource type="BoxMesh" id="Wall12"]
+size = Vector3(1.09, 0.39, 0.07)
+material = SubResource("Wall")
+
+[sub_resource type="BoxMesh" id="Trim13"]
+size = Vector3(0.24, 0.042, 0.04)
+material = SubResource("Trim")
+
+[node name="OfficeRoom" type="Node3D"]
+
+[node name="Workstations" type="Node3D" parent="."]
+
+[node name="Entrance" type="Node3D" parent="Workstations"]
+position = Vector3(0, 0, 5.5)
+
+[node name="Left" parent="Workstations/Entrance" instance=ExtResource("workstation")]
+position = Vector3(-3.08, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right" parent="Workstations/Entrance" instance=ExtResource("workstation")]
+position = Vector3(3.08, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Middle" type="Node3D" parent="Workstations"]
+position = Vector3(0, 0, 2.7)
+
+[node name="Left" parent="Workstations/Middle" instance=ExtResource("workstation")]
+position = Vector3(-3.08, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right" parent="Workstations/Middle" instance=ExtResource("workstation")]
+position = Vector3(3.08, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Far" type="Node3D" parent="Workstations"]
+position = Vector3(0, 0, -0.1)
+
+[node name="Left" parent="Workstations/Far" instance=ExtResource("workstation")]
+position = Vector3(-3.08, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right" parent="Workstations/Far" instance=ExtResource("workstation")]
+position = Vector3(3.08, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, -0.12, 2)
+mesh = SubResource("Carpet0")
+
+[node name="Aisle" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 0.009, 2)
+mesh = SubResource("Aisle1")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 4.0, 2)
+mesh = SubResource("Ceiling3")
+
+[node name="BackWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 1.95, -5.7)
+mesh = SubResource("Wall4")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 0.54, -5.56)
+mesh = SubResource("Trim5")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(-5.8, 1.95, 2)
+mesh = SubResource("Wall6")
+
+[node name="LeftSkirting" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(-5.684, 0.15, 2)
+mesh = SubResource("Trim7")
+
+[node name="RightWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(5.8, 1.95, 2)
+mesh = SubResource("Wall6")
+
+[node name="RightSkirting" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(5.684, 0.15, 2)
+mesh = SubResource("Trim7")
+
+[node name="CarpetSeams" type="Node3D" parent="Architecture"]
+
+[node name="CarpetJoint1" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, -5)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint2" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, -4)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint3" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, -3)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint4" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, -2)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint5" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, -1)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint6" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint7" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 1)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint8" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 2)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint9" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 3)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint10" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 4)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint11" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 5)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint12" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 6)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint13" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 7)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint14" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 8)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint15" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 9)
+mesh = SubResource("CarpetSeam2")
+
+[node name="CarpetJoint16" type="MeshInstance3D" parent="Architecture/CarpetSeams"]
+position = Vector3(0, 0.022, 10)
+mesh = SubResource("CarpetSeam2")
+
+[node name="FilingCabinets" type="Node3D" parent="."]
+
+[node name="Left" type="Node3D" parent="FilingCabinets"]
+
+[node name="Cabinet" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 0.72, -5.02)
+mesh = SubResource("Metal11")
+
+[node name="Drawer1" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 0.26, -4.57)
+mesh = SubResource("Wall12")
+
+[node name="Pull1" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 0.31, -4.51)
+mesh = SubResource("Trim13")
+
+[node name="Drawer2" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 0.72, -4.57)
+mesh = SubResource("Wall12")
+
+[node name="Pull2" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 0.77, -4.51)
+mesh = SubResource("Trim13")
+
+[node name="Drawer3" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 1.1800000000000002, -4.57)
+mesh = SubResource("Wall12")
+
+[node name="Pull3" type="MeshInstance3D" parent="FilingCabinets/Left"]
+position = Vector3(-4.1, 1.2300000000000002, -4.51)
+mesh = SubResource("Trim13")
+
+[node name="Right" type="Node3D" parent="FilingCabinets"]
+
+[node name="Cabinet" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 0.72, -5.02)
+mesh = SubResource("Metal11")
+
+[node name="Drawer1" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 0.26, -4.57)
+mesh = SubResource("Wall12")
+
+[node name="Pull1" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 0.31, -4.51)
+mesh = SubResource("Trim13")
+
+[node name="Drawer2" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 0.72, -4.57)
+mesh = SubResource("Wall12")
+
+[node name="Pull2" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 0.77, -4.51)
+mesh = SubResource("Trim13")
+
+[node name="Drawer3" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 1.1800000000000002, -4.57)
+mesh = SubResource("Wall12")
+
+[node name="Pull3" type="MeshInstance3D" parent="FilingCabinets/Right"]
+position = Vector3(4.1, 1.2300000000000002, -4.51)
+mesh = SubResource("Trim13")
