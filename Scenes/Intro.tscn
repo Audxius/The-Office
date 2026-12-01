@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tomqgxmckogi"]
 
 [ext_resource type="Script" path="res://Scripts/OfficeIntro.gd" id="script"]
-[ext_resource type="PackedScene" path="res://Scenes/Title.tscn" id="title"]
+[ext_resource type="PackedScene" path="res://Scenes/Grid_Walking.tscn" id="game"]
 [ext_resource type="Texture2D" path="res://Assets/Intro/manager_placeholder.png" id="manager"]
 [ext_resource type="AudioStream" path="res://Assets/SFX/spotlight.wav" id="spotlight"]
 [ext_resource type="PackedScene" path="res://Scenes/OfficeRoom.tscn" id="room"]
@@ -72,7 +72,7 @@ material = SubResource("TubeWarm")
 
 [node name="OfficeIntro" type="Node3D"]
 script = ExtResource("script")
-next_scene = ExtResource("title")
+next_scene = ExtResource("game")
 
 [node name="CameraRig" type="Node3D" parent="."]
 

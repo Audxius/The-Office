@@ -1,6 +1,9 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 
+uniform sampler2D desktop_texture : source_color, hint_default_black, filter_linear, repeat_disable;
+uniform bool show_desktop = false;
+
 vec3 spreadsheet(vec2 uv) {
 	if (uv.y < 0.13) {
 		return vec3(0.10, 0.38, 0.28);
@@ -28,5 +31,9 @@ vec3 spreadsheet(vec2 uv) {
 }
 
 void fragment() {
-	ALBEDO = spreadsheet(UV);
+	if (show_desktop) {
+		ALBEDO = texture(desktop_texture, UV).rgb * 0.91 + vec3(0.012, 0.019, 0.032);
+	} else {
+		ALBEDO = spreadsheet(UV);
+	}
 }
