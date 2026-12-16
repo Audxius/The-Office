@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficeCharacter3D.tscn" id="character"]
+[ext_resource type="Script" path="res://Scripts/OfficePlayer3D.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://Assets/Player/Char_016Frames.tres" id="player_frames"]
+
+[node name="Player" instance=ExtResource("character")]
+script = ExtResource("script")
+character_frames = ExtResource("player_frames")

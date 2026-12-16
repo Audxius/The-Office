@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficeCharacter3D.tscn" id="character"]
+[ext_resource type="Script" path="res://Scripts/OfficeNPC3D.gd" id="script"]
+
+[node name="Coworker" instance=ExtResource("character")]
+script = ExtResource("script")

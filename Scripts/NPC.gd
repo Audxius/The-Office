@@ -8,17 +8,19 @@ extends CharacterBody2D
 @export var lines: Array[String] = ["Hello!"]
 const tile_size: Vector2 = Vector2(32,32)
 var sprite_node_pos_tween: Tween
-var idle_anim = "default"
+var idle_anim = "idle down"
 var wait_time = 0.0
 
 func _ready() -> void:
-	sprite.play("default")
+	sprite.speed_scale = 1.0
+	sprite.play("idle down")
 	wait_time = randf_range(min_wait, max_wait)
 
 func _physics_process(delta):
 	if sprite_node_pos_tween and sprite_node_pos_tween.is_running():
 		return
 
+	sprite.speed_scale = 1.0
 	sprite.play(idle_anim)
 	wait_time -= delta
 	if wait_time > 0 or Dialogue.is_open():
@@ -35,7 +37,7 @@ func _physics_process(delta):
 			if _can_move($down):
 				_move(Vector2(0,1))
 				sprite.play("walk down")
-			idle_anim = "default"
+			idle_anim = "idle down"
 		2:
 			if _can_move($left):
 				_move(Vector2(-1,0))
@@ -57,12 +59,13 @@ func interact(player):
 	elif dir.y < 0:
 		idle_anim = "idle up"
 	else:
-		idle_anim = "default"
+		idle_anim = "idle down"
 	Dialogue.talk(npc_name, lines)
 
 func _move(dir: Vector2):
 	global_position += dir * tile_size
 	sprite.position -= dir * tile_size
+	sprite.speed_scale = 1.2 / (11.0 * speed)
 
 	if sprite_node_pos_tween:
 		sprite_node_pos_tween.kill()

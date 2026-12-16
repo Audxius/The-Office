@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://Assets/Player/Char_004Frames.tres" id="frames"]
+
+[sub_resource type="Shader" id="ContactShadowShader"]
+code = "shader_type spatial;
+render_mode unshaded, shadows_disabled;
+
+void fragment() {
+	float radius = length((UV - vec2(0.5)) * 2.0);
+	ALBEDO = vec3(0.04, 0.07, 0.10);
+	ALPHA = (1.0 - smoothstep(0.30, 0.96, radius)) * 0.52;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShadowMaterial"]
+shader = SubResource("ContactShadowShader")
+
+[sub_resource type="QuadMesh" id="ShadowMesh"]
+material = SubResource("ShadowMaterial")
+size = Vector2(0.82, 0.68)
+
+[node name="OfficeCharacter" type="Node3D"]
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+cast_shadow = 0
+mesh = SubResource("ShadowMesh")
+
+[node name="Sprite" type="AnimatedSprite3D" parent="."]
+position = Vector3(0, 0.024, 0)
+rotation_degrees = Vector3(-19, 0, 0)
+scale = Vector3(0.230769, 0.288462, 1)
+offset = Vector2(-13, 156)
+pixel_size = 0.0195
+cast_shadow = 0
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("frames")

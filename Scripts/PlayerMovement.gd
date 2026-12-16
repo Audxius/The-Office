@@ -3,12 +3,13 @@ extends CharacterBody2D
 @export var speed = 0.185
 const tile_size: Vector2 = Vector2(32,32)
 var sprite_node_pos_tween: Tween
-var idle_anim = "default"
+var idle_anim = "idle down"
 @onready var sprite_offset = sprite.position
 @onready var facing_ray: RayCast2D = $down
 
 func _ready() -> void:
-	sprite.play("default")
+	sprite.speed_scale = 1.0
+	sprite.play("idle down")
 
 func _physics_process(_delta):
 	if Dialogue.is_open() or (sprite_node_pos_tween and sprite_node_pos_tween.is_running()):
@@ -23,7 +24,7 @@ func _physics_process(_delta):
 			return
 	elif Input.is_action_pressed("down"):
 		facing_ray = $down
-		idle_anim = "default"
+		idle_anim = "idle down"
 		if _can_move($down):
 			_move(Vector2(0,1))
 			sprite.play("walk down")
@@ -45,6 +46,7 @@ func _physics_process(_delta):
 			sprite.play("walk side")
 			return
 
+	sprite.speed_scale = 1.0
 	sprite.play(idle_anim)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -63,6 +65,7 @@ func _can_move(ray: RayCast2D):
 func _move(dir: Vector2):
 	global_position += dir * tile_size
 	sprite.position -= dir * tile_size
+	sprite.speed_scale = 1.2 / (11.0 * speed)
 
 	if sprite_node_pos_tween:
 		sprite_node_pos_tween.kill()

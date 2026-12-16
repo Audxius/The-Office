@@ -1,0 +1,4828 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/GameplayOfficeFloor.gdshader" id="tile_shader"]
+
+[sub_resource type="StandardMaterial3D" id="WallBlue"]
+albedo_color = Color(0.26, 0.37, 0.45, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="WallLight"]
+albedo_color = Color(0.6, 0.7, 0.7, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="WallCap"]
+albedo_color = Color(0.78, 0.82, 0.77, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Baseboard"]
+albedo_color = Color(0.17, 0.27, 0.34, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.19, 0.41, 0.53, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="GlassShine"]
+albedo_color = Color(0.46, 0.71, 0.73, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Amber"]
+albedo_color = Color(0.92, 0.67, 0.36, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.52, 0.34, 0.23, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Desktop"]
+albedo_color = Color(0.69, 0.48, 0.3, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.23, 0.34, 0.37, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Drawer"]
+albedo_color = Color(0.39, 0.52, 0.52, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.43, 0.55, 0.57, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="PCDark"]
+albedo_color = Color(0.14, 0.21, 0.27, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="PCScreen"]
+albedo_color = Color(0.49, 0.77, 0.71, 1)
+roughness = 0.87
+emission_enabled = true
+emission = Color(0.49, 0.77, 0.71, 1)
+emission_energy_multiplier = 0.13
+
+[sub_resource type="StandardMaterial3D" id="Keyboard"]
+albedo_color = Color(0.63, 0.71, 0.66, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.91, 0.88, 0.72, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="BookRed"]
+albedo_color = Color(0.69, 0.37, 0.37, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="BookBlue"]
+albedo_color = Color(0.36, 0.58, 0.68, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="BookGreen"]
+albedo_color = Color(0.42, 0.58, 0.44, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.32, 0.56, 0.45, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="LeafLight"]
+albedo_color = Color(0.46, 0.69, 0.53, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Clay"]
+albedo_color = Color(0.64, 0.38, 0.28, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Soil"]
+albedo_color = Color(0.32, 0.24, 0.22, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Foam"]
+albedo_color = Color(0.75, 0.69, 0.43, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Ceramic"]
+albedo_color = Color(0.82, 0.81, 0.72, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Coffee"]
+albedo_color = Color(0.32, 0.21, 0.16, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="SofaBlue"]
+albedo_color = Color(0.31, 0.53, 0.63, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="SofaDark"]
+albedo_color = Color(0.23, 0.38, 0.47, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="SofaLight"]
+albedo_color = Color(0.47, 0.64, 0.69, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Vending"]
+albedo_color = Color(0.66, 0.38, 0.34, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Indicator"]
+albedo_color = Color(0.65, 0.86, 0.54, 1)
+roughness = 0.87
+emission_enabled = true
+emission = Color(0.65, 0.86, 0.54, 1)
+emission_energy_multiplier = 0.13
+
+[sub_resource type="StandardMaterial3D" id="RugEdge"]
+albedo_color = Color(0.39, 0.51, 0.48, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="ArtGold"]
+albedo_color = Color(0.84, 0.65, 0.42, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="ArtBlue"]
+albedo_color = Color(0.33, 0.56, 0.66, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="ArtPink"]
+albedo_color = Color(0.65, 0.46, 0.55, 1)
+roughness = 0.87
+
+[sub_resource type="ShaderMaterial" id="SalesFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.64, 0.52, 0.47, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh1"]
+material = SubResource("SalesFloor")
+size = Vector2(15, 10)
+
+[sub_resource type="ShaderMaterial" id="AccountingFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.5, 0.62, 0.51, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh2"]
+material = SubResource("AccountingFloor")
+size = Vector2(16, 10)
+
+[sub_resource type="ShaderMaterial" id="HumanResourcesFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.62, 0.49, 0.59, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh3"]
+material = SubResource("HumanResourcesFloor")
+size = Vector2(15, 8)
+
+[sub_resource type="ShaderMaterial" id="ITFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.46, 0.6, 0.67, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh4"]
+material = SubResource("ITFloor")
+size = Vector2(16, 8)
+
+[sub_resource type="ShaderMaterial" id="MainHallFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.54, 0.59, 0.58, 1)
+shader_parameter/grout = 0.16
+
+[sub_resource type="QuadMesh" id="QuadMesh5"]
+material = SubResource("MainHallFloor")
+size = Vector2(3, 18)
+
+[sub_resource type="ShaderMaterial" id="HallTurnFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.54, 0.59, 0.58, 1)
+shader_parameter/grout = 0.16
+
+[sub_resource type="QuadMesh" id="QuadMesh6"]
+material = SubResource("HallTurnFloor")
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="StaffHallFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.54, 0.59, 0.58, 1)
+shader_parameter/grout = 0.16
+
+[sub_resource type="QuadMesh" id="QuadMesh7"]
+material = SubResource("StaffHallFloor")
+size = Vector2(15, 2)
+
+[sub_resource type="ShaderMaterial" id="ReceptionFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.54, 0.66, 0.68, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh8"]
+material = SubResource("ReceptionFloor")
+size = Vector2(18, 9)
+
+[sub_resource type="ShaderMaterial" id="EastPartitionFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.54, 0.66, 0.68, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh9"]
+material = SubResource("EastPartitionFloor")
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="BreakRoomFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.72, 0.66, 0.48, 1)
+shader_parameter/grout = 0.16
+
+[sub_resource type="QuadMesh" id="QuadMesh10"]
+material = SubResource("BreakRoomFloor")
+size = Vector2(16, 7)
+
+[sub_resource type="ShaderMaterial" id="ArrivalStepFloor"]
+shader = ExtResource("tile_shader")
+shader_parameter/base_color = Color(0.49, 0.62, 0.63, 1)
+shader_parameter/grout = 0.13
+
+[sub_resource type="QuadMesh" id="QuadMesh11"]
+material = SubResource("ArrivalStepFloor")
+size = Vector2(3, 1)
+
+[sub_resource type="BoxShape3D" id="Footprint1"]
+size = Vector3(33.34, 1.75, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh12"]
+material = SubResource("WallLight")
+size = Vector3(33.34, 1.75, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh13"]
+material = SubResource("WallBlue")
+size = Vector3(33.352, 0.7, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh14"]
+material = SubResource("Baseboard")
+size = Vector3(33.365, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh15"]
+material = SubResource("WallCap")
+size = Vector3(33.4, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint2"]
+size = Vector3(0.34, 1.08, 25.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh16"]
+material = SubResource("WallLight")
+size = Vector3(0.34, 1.08, 25.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh17"]
+material = SubResource("WallBlue")
+size = Vector3(0.352, 0.432, 25.672)
+
+[sub_resource type="BoxMesh" id="BoxMesh18"]
+material = SubResource("Baseboard")
+size = Vector3(0.365, 0.14, 25.685)
+
+[sub_resource type="BoxMesh" id="BoxMesh19"]
+material = SubResource("WallCap")
+size = Vector3(0.4, 0.06, 25.72)
+
+[sub_resource type="BoxShape3D" id="Footprint3"]
+size = Vector3(7.67, 0.62, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh20"]
+material = SubResource("WallLight")
+size = Vector3(7.67, 0.62, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh21"]
+material = SubResource("WallBlue")
+size = Vector3(7.682, 0.248, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh22"]
+material = SubResource("Baseboard")
+size = Vector3(7.695, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh23"]
+material = SubResource("WallCap")
+size = Vector3(7.73, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint4"]
+size = Vector3(22.67, 0.62, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh24"]
+material = SubResource("WallLight")
+size = Vector3(22.67, 0.62, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh25"]
+material = SubResource("WallBlue")
+size = Vector3(22.682, 0.248, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh26"]
+material = SubResource("Baseboard")
+size = Vector3(22.695, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh27"]
+material = SubResource("WallCap")
+size = Vector3(22.73, 0.06, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh28"]
+material = SubResource("Baseboard")
+size = Vector3(2.65, 0.84, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh29"]
+material = SubResource("Glass")
+size = Vector3(2.51, 0.68, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh30"]
+material = SubResource("GlassShine")
+size = Vector3(2.55, 0.036, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh31"]
+material = SubResource("Baseboard")
+size = Vector3(0.054, 0.71, 0.023)
+
+[sub_resource type="BoxMesh" id="BoxMesh32"]
+material = SubResource("GlassShine")
+size = Vector3(0.7685, 0.057, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh33"]
+material = SubResource("WallCap")
+size = Vector3(0.13, 0.96, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint5"]
+size = Vector3(0.34, 1.12, 5.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh34"]
+material = SubResource("WallLight")
+size = Vector3(0.34, 1.12, 5.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh35"]
+material = SubResource("WallBlue")
+size = Vector3(0.352, 0.448, 5.342)
+
+[sub_resource type="BoxMesh" id="BoxMesh36"]
+material = SubResource("Baseboard")
+size = Vector3(0.365, 0.14, 5.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh37"]
+material = SubResource("WallCap")
+size = Vector3(0.4, 0.06, 5.39)
+
+[sub_resource type="BoxShape3D" id="Footprint6"]
+size = Vector3(0.34, 1.12, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh38"]
+material = SubResource("WallLight")
+size = Vector3(0.34, 1.12, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh39"]
+material = SubResource("WallBlue")
+size = Vector3(0.352, 0.448, 5.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh40"]
+material = SubResource("Baseboard")
+size = Vector3(0.365, 0.14, 5.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh41"]
+material = SubResource("WallCap")
+size = Vector3(0.4, 0.06, 5.06)
+
+[sub_resource type="BoxShape3D" id="Footprint7"]
+size = Vector3(0.34, 1.04, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh42"]
+material = SubResource("WallLight")
+size = Vector3(0.34, 1.04, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh43"]
+material = SubResource("WallBlue")
+size = Vector3(0.352, 0.416, 3.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh44"]
+material = SubResource("Baseboard")
+size = Vector3(0.365, 0.14, 3.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh45"]
+material = SubResource("WallCap")
+size = Vector3(0.4, 0.06, 3.06)
+
+[sub_resource type="BoxShape3D" id="Footprint8"]
+size = Vector3(13.66, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh46"]
+material = SubResource("WallLight")
+size = Vector3(13.66, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh47"]
+material = SubResource("WallBlue")
+size = Vector3(13.672, 0.28, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh48"]
+material = SubResource("Baseboard")
+size = Vector3(13.685, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh49"]
+material = SubResource("WallCap")
+size = Vector3(13.72, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint9"]
+size = Vector3(14.66, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh50"]
+material = SubResource("WallLight")
+size = Vector3(14.66, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh51"]
+material = SubResource("WallBlue")
+size = Vector3(14.672, 0.28, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh52"]
+material = SubResource("Baseboard")
+size = Vector3(14.685, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh53"]
+material = SubResource("WallCap")
+size = Vector3(14.72, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint10"]
+size = Vector3(3.33, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh54"]
+material = SubResource("WallLight")
+size = Vector3(3.33, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh55"]
+material = SubResource("WallBlue")
+size = Vector3(3.342, 0.28, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh56"]
+material = SubResource("Baseboard")
+size = Vector3(3.355, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh57"]
+material = SubResource("WallCap")
+size = Vector3(3.39, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint11"]
+size = Vector3(9.33, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh58"]
+material = SubResource("WallLight")
+size = Vector3(9.33, 0.7, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh59"]
+material = SubResource("WallBlue")
+size = Vector3(9.342, 0.28, 0.352)
+
+[sub_resource type="BoxMesh" id="BoxMesh60"]
+material = SubResource("Baseboard")
+size = Vector3(9.355, 0.14, 0.365)
+
+[sub_resource type="BoxMesh" id="BoxMesh61"]
+material = SubResource("WallCap")
+size = Vector3(9.39, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint12"]
+size = Vector3(0.34, 1.02, 7.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh62"]
+material = SubResource("WallLight")
+size = Vector3(0.34, 1.02, 7.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh63"]
+material = SubResource("WallBlue")
+size = Vector3(0.352, 0.408, 7.342)
+
+[sub_resource type="BoxMesh" id="BoxMesh64"]
+material = SubResource("Baseboard")
+size = Vector3(0.365, 0.14, 7.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh65"]
+material = SubResource("WallCap")
+size = Vector3(0.4, 0.06, 7.39)
+
+[sub_resource type="BoxShape3D" id="Footprint13"]
+size = Vector3(0.34, 0.75, 2.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh66"]
+material = SubResource("WallLight")
+size = Vector3(0.34, 0.75, 2.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh67"]
+material = SubResource("WallBlue")
+size = Vector3(0.352, 0.3, 2.342)
+
+[sub_resource type="BoxMesh" id="BoxMesh68"]
+material = SubResource("Baseboard")
+size = Vector3(0.365, 0.14, 2.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh69"]
+material = SubResource("WallCap")
+size = Vector3(0.4, 0.06, 2.39)
+
+[sub_resource type="BoxShape3D" id="Footprint14"]
+size = Vector3(0.34, 0.75, 2.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh70"]
+material = SubResource("RugEdge")
+size = Vector3(2, 0.018, 0.79)
+
+[sub_resource type="BoxMesh" id="BoxMesh71"]
+material = SubResource("BookRed")
+size = Vector3(2, 0.017, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh72"]
+material = SubResource("BookGreen")
+size = Vector3(2, 0.017, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh73"]
+material = SubResource("ArtPink")
+size = Vector3(2, 0.017, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh74"]
+material = SubResource("BookBlue")
+size = Vector3(2, 0.017, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh75"]
+material = SubResource("RugEdge")
+size = Vector3(2, 0.018, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh76"]
+material = SubResource("Amber")
+size = Vector3(2, 0.017, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh77"]
+material = SubResource("RugEdge")
+size = Vector3(3, 0.018, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh78"]
+material = SubResource("Amber")
+size = Vector3(3, 0.017, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh79"]
+material = SubResource("Baseboard")
+size = Vector3(2.1, 0.018, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh80"]
+material = SubResource("BookRed")
+size = Vector3(0.085, 0.012, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh81"]
+material = SubResource("Baseboard")
+size = Vector3(2.55, 0.018, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh82"]
+material = SubResource("BookGreen")
+size = Vector3(0.085, 0.012, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh83"]
+material = SubResource("Baseboard")
+size = Vector3(3.2, 0.018, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh84"]
+material = SubResource("ArtPink")
+size = Vector3(0.085, 0.012, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh85"]
+material = SubResource("Baseboard")
+size = Vector3(1.62, 0.018, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh86"]
+material = SubResource("BookBlue")
+size = Vector3(0.085, 0.012, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh87"]
+material = SubResource("Baseboard")
+size = Vector3(2.65, 0.39, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh88"]
+material = SubResource("Amber")
+size = Vector3(0.087, 0.3, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh89"]
+material = SubResource("Baseboard")
+size = Vector3(2.43, 0.018, 0.38)
+
+[sub_resource type="BoxShape3D" id="Footprint15"]
+size = Vector3(2, 0.97, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh90"]
+material = SubResource("Desktop")
+size = Vector3(1.94, 0.16, 0.91)
+
+[sub_resource type="BoxMesh" id="BoxMesh91"]
+material = SubResource("Oak")
+size = Vector3(1.94, 0.095, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh92"]
+material = SubResource("Trim")
+size = Vector3(0.45, 0.78, 0.79)
+
+[sub_resource type="BoxMesh" id="BoxMesh93"]
+material = SubResource("Trim")
+size = Vector3(0.13, 0.78, 0.79)
+
+[sub_resource type="BoxMesh" id="BoxMesh94"]
+material = SubResource("Drawer")
+size = Vector3(0.39, 0.21, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh95"]
+material = SubResource("Trim")
+size = Vector3(0.16, 0.038, 0.019)
+
+[sub_resource type="BoxMesh" id="BoxMesh96"]
+material = SubResource("PCDark")
+size = Vector3(0.36, 0.06, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh97"]
+material = SubResource("PCDark")
+size = Vector3(0.07, 0.26, 0.085)
+
+[sub_resource type="BoxMesh" id="BoxMesh98"]
+material = SubResource("PCDark")
+size = Vector3(0.71, 0.47, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh99"]
+material = SubResource("PCScreen")
+size = Vector3(0.62, 0.39, 0.027)
+
+[sub_resource type="BoxMesh" id="BoxMesh100"]
+material = SubResource("Trim")
+size = Vector3(0.62, 0.055, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh101"]
+material = SubResource("Keyboard")
+size = Vector3(0.57, 0.043, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh102"]
+material = SubResource("Steel")
+size = Vector3(0.49, 0.008, 0.123)
+
+[sub_resource type="BoxMesh" id="BoxMesh103"]
+material = SubResource("PCDark")
+size = Vector3(0.104, 0.043, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh104"]
+material = SubResource("Paper")
+size = Vector3(0.43, 0.025, 0.32)
+
+[sub_resource type="BoxShape3D" id="Footprint16"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh105"]
+material = SubResource("PCDark")
+top_radius = 0.054
+bottom_radius = 0.064
+height = 0.39
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh106"]
+material = SubResource("PCDark")
+size = Vector3(0.56, 0.08, 0.51)
+
+[sub_resource type="BoxMesh" id="BoxMesh107"]
+material = SubResource("SofaBlue")
+size = Vector3(0.58, 0.13, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh108"]
+material = SubResource("SofaDark")
+size = Vector3(0.6, 0.5, 0.102)
+
+[sub_resource type="BoxMesh" id="BoxMesh109"]
+material = SubResource("SofaLight")
+size = Vector3(0.49, 0.39, 0.071)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh110"]
+material = SubResource("Clay")
+top_radius = 0.34
+bottom_radius = 0.26
+height = 0.46
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh111"]
+material = SubResource("Soil")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh112"]
+material = SubResource("Leaf")
+radius = 0.26
+height = 0.52
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh113"]
+material = SubResource("LeafLight")
+radius = 0.26
+height = 0.52
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="Footprint17"]
+size = Vector3(2, 0.85, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh114"]
+material = SubResource("Desktop")
+size = Vector3(1.87, 0.12, 0.89)
+
+[sub_resource type="BoxMesh" id="BoxMesh115"]
+material = SubResource("Trim")
+size = Vector3(0.12, 0.74, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh116"]
+material = SubResource("BookRed")
+size = Vector3(0.55, 0.05, 0.4)
+
+[sub_resource type="BoxShape3D" id="Footprint18"]
+size = Vector3(3, 0.85, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh117"]
+material = SubResource("Desktop")
+size = Vector3(2.87, 0.12, 0.89)
+
+[sub_resource type="BoxMesh" id="BoxMesh118"]
+material = SubResource("BookGreen")
+size = Vector3(0.62, 0.061, 0.41)
+
+[sub_resource type="BoxMesh" id="BoxMesh119"]
+material = SubResource("Paper")
+size = Vector3(0.53, 0.073, 0.32)
+
+[sub_resource type="BoxShape3D" id="Footprint19"]
+size = Vector3(1, 1.39, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh120"]
+material = SubResource("Trim")
+size = Vector3(0.92, 1.36, 0.88)
+
+[sub_resource type="BoxMesh" id="BoxMesh121"]
+material = SubResource("Drawer")
+size = Vector3(0.84, 0.36, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh122"]
+material = SubResource("PCDark")
+size = Vector3(0.26, 0.049, 0.034)
+
+[sub_resource type="BoxMesh" id="BoxMesh123"]
+material = SubResource("BookRed")
+size = Vector3(0.5, 0.07, 0.35)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh124"]
+material = SubResource("Ceramic")
+top_radius = 0.075
+bottom_radius = 0.06
+height = 0.15
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh125"]
+material = SubResource("Coffee")
+top_radius = 0.056
+bottom_radius = 0.056
+height = 0.005
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="Footprint20"]
+size = Vector3(2, 0.87, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh126"]
+material = SubResource("SofaDark")
+size = Vector3(1.94, 0.46, 0.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh127"]
+material = SubResource("SofaDark")
+size = Vector3(1.94, 0.56, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh128"]
+material = SubResource("SofaBlue")
+size = Vector3(1.74, 0.17, 0.57)
+
+[sub_resource type="BoxMesh" id="BoxMesh129"]
+material = SubResource("SofaLight")
+size = Vector3(1.75, 0.37, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh130"]
+material = SubResource("SofaBlue")
+size = Vector3(0.16, 0.25, 0.67)
+
+[sub_resource type="BoxShape3D" id="Footprint21"]
+size = Vector3(1, 1.57, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh131"]
+material = SubResource("PCDark")
+size = Vector3(0.89, 1.58, 0.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh132"]
+material = SubResource("Trim")
+size = Vector3(0.79, 0.19, 0.026)
+
+[sub_resource type="BoxMesh" id="BoxMesh133"]
+material = SubResource("Baseboard")
+size = Vector3(0.3, 0.055, 0.009)
+
+[sub_resource type="BoxMesh" id="BoxMesh134"]
+material = SubResource("Indicator")
+size = Vector3(0.069, 0.034, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh135"]
+material = SubResource("PCDark")
+size = Vector3(0.62, 0.39, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh136"]
+material = SubResource("BookBlue")
+size = Vector3(0.48, 0.16, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh137"]
+material = SubResource("Trim")
+size = Vector3(0.47, 0.02, 0.07)
+
+[sub_resource type="BoxShape3D" id="Footprint22"]
+size = Vector3(4, 1.22, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh138"]
+material = SubResource("SofaDark")
+size = Vector3(3.96, 1.04, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh139"]
+material = SubResource("Desktop")
+size = Vector3(3.99, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh140"]
+material = SubResource("Baseboard")
+size = Vector3(3.95, 0.22, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh141"]
+material = SubResource("SofaBlue")
+size = Vector3(3.45, 0.52, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh142"]
+material = SubResource("PCDark")
+size = Vector3(0.38, 0.065, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh143"]
+material = SubResource("PCDark")
+size = Vector3(0.76, 0.44, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh144"]
+material = SubResource("PCScreen")
+size = Vector3(0.66, 0.36, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh145"]
+material = SubResource("Paper")
+size = Vector3(0.56, 0.042, 0.38)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh146"]
+material = SubResource("Amber")
+top_radius = 0.08
+bottom_radius = 0.155
+height = 0.14
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh147"]
+material = SubResource("Trim")
+top_radius = 0.045
+bottom_radius = 0.047
+height = 0.05
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="Footprint23"]
+size = Vector3(3, 0.87, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh148"]
+material = SubResource("SofaDark")
+size = Vector3(2.94, 0.46, 0.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh149"]
+material = SubResource("SofaDark")
+size = Vector3(2.94, 0.56, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh150"]
+material = SubResource("SofaBlue")
+size = Vector3(2.74, 0.17, 0.57)
+
+[sub_resource type="BoxMesh" id="BoxMesh151"]
+material = SubResource("SofaLight")
+size = Vector3(2.75, 0.37, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh152"]
+material = SubResource("BookBlue")
+size = Vector3(0.69, 0.06, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh153"]
+material = SubResource("RugEdge")
+size = Vector3(2.63, 0.028, 1.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh154"]
+material = SubResource("SofaBlue")
+size = Vector3(2.37, 0.012, 1.64)
+
+[sub_resource type="BoxShape3D" id="Footprint24"]
+size = Vector3(5, 1.01, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh155"]
+material = SubResource("Drawer")
+size = Vector3(4.92, 0.98, 0.89)
+
+[sub_resource type="BoxMesh" id="BoxMesh156"]
+material = SubResource("Ceramic")
+size = Vector3(4.95, 0.12, 0.94)
+
+[sub_resource type="BoxMesh" id="BoxMesh157"]
+material = SubResource("SofaDark")
+size = Vector3(0.9, 0.73, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh158"]
+material = SubResource("Ceramic")
+size = Vector3(0.23, 0.042, 0.029)
+
+[sub_resource type="BoxMesh" id="BoxMesh159"]
+material = SubResource("Steel")
+size = Vector3(0.68, 0.021, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh160"]
+material = SubResource("PCDark")
+size = Vector3(0.48, 0.012, 0.34)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh161"]
+material = SubResource("Steel")
+top_radius = 0.029
+bottom_radius = 0.043
+height = 0.22
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh162"]
+material = SubResource("PCDark")
+size = Vector3(0.81, 0.43, 0.63)
+
+[sub_resource type="BoxMesh" id="BoxMesh163"]
+material = SubResource("Glass")
+size = Vector3(0.56, 0.34, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh164"]
+material = SubResource("Indicator")
+size = Vector3(0.13, 0.075, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh165"]
+material = SubResource("PCDark")
+size = Vector3(0.55, 0.45, 0.53)
+
+[sub_resource type="BoxMesh" id="BoxMesh166"]
+material = SubResource("Foam")
+size = Vector3(2.87, 0.12, 0.89)
+
+[sub_resource type="BoxMesh" id="BoxMesh167"]
+material = SubResource("BookRed")
+size = Vector3(0.51, 0.17, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh168"]
+material = SubResource("Foam")
+size = Vector3(1.87, 0.12, 0.89)
+
+[sub_resource type="BoxShape3D" id="Footprint25"]
+size = Vector3(1, 1.7, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh169"]
+material = SubResource("Vending")
+size = Vector3(0.93, 1.7, 0.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh170"]
+material = SubResource("Glass")
+size = Vector3(0.63, 0.97, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh171"]
+material = SubResource("Amber")
+size = Vector3(0.58, 0.09, 0.032)
+
+[sub_resource type="BoxMesh" id="BoxMesh172"]
+material = SubResource("Paper")
+size = Vector3(0.58, 0.09, 0.032)
+
+[sub_resource type="BoxMesh" id="BoxMesh173"]
+material = SubResource("Trim")
+size = Vector3(0.119, 0.27, 0.027)
+
+[sub_resource type="BoxMesh" id="BoxMesh174"]
+material = SubResource("PCDark")
+size = Vector3(0.69, 0.24, 0.064)
+
+[sub_resource type="BoxMesh" id="BoxMesh175"]
+material = SubResource("Baseboard")
+size = Vector3(0.59, 0.67, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh176"]
+material = SubResource("Paper")
+size = Vector3(0.49, 0.57, 0.021)
+
+[sub_resource type="BoxMesh" id="BoxMesh177"]
+material = SubResource("ArtGold")
+size = Vector3(0.34, 0.38, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh178"]
+material = SubResource("ArtPink")
+size = Vector3(0.34, 0.38, 0.015)
+
+[node name="OfficeSet" type="Node3D"]
+
+[node name="Floors" type="Node3D" parent="."]
+
+[node name="Sales" type="MeshInstance3D" parent="Floors"]
+position = Vector3(7, 0.002, 4.5)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh1")
+cast_shadow = 0
+metadata/location = "Sales"
+
+[node name="Accounting" type="MeshInstance3D" parent="Floors"]
+position = Vector3(25.5, 0.002, 4.5)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh2")
+cast_shadow = 0
+metadata/location = "Accounting"
+
+[node name="HumanResources" type="MeshInstance3D" parent="Floors"]
+position = Vector3(7, 0.002, 13.5)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh3")
+cast_shadow = 0
+metadata/location = "Human Resources"
+
+[node name="IT" type="MeshInstance3D" parent="Floors"]
+position = Vector3(25.5, 0.002, 13.5)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh4")
+cast_shadow = 0
+metadata/location = "IT"
+
+[node name="MainHall" type="MeshInstance3D" parent="Floors"]
+position = Vector3(16, 0.002, 8.5)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh5")
+cast_shadow = 0
+metadata/location = "Main Hall"
+
+[node name="HallTurn" type="MeshInstance3D" parent="Floors"]
+position = Vector3(18, 0.002, 18)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh6")
+cast_shadow = 0
+metadata/location = "Main Hall"
+
+[node name="StaffHall" type="MeshInstance3D" parent="Floors"]
+position = Vector3(26, 0.002, 18.5)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh7")
+cast_shadow = 0
+metadata/location = "Main Hall"
+
+[node name="Reception" type="MeshInstance3D" parent="Floors"]
+position = Vector3(8.5, 0.002, 22)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh8")
+cast_shadow = 0
+metadata/location = "Reception"
+
+[node name="EastPartition" type="MeshInstance3D" parent="Floors"]
+position = Vector3(18, 0.002, 19)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh9")
+cast_shadow = 0
+metadata/location = "Reception"
+
+[node name="BreakRoom" type="MeshInstance3D" parent="Floors"]
+position = Vector3(25.5, 0.002, 23)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh10")
+cast_shadow = 0
+metadata/location = "Break Room"
+
+[node name="ArrivalStep" type="MeshInstance3D" parent="Floors"]
+position = Vector3(9, 0.002, 27)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("QuadMesh11")
+cast_shadow = 0
+metadata/location = "Reception"
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="Exterior" type="Node3D" parent="Architecture"]
+
+[node name="NorthWall" type="StaticBody3D" parent="Architecture/Exterior"]
+position = Vector3(16.5, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("Footprint1")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 0.875, 0)
+mesh = SubResource("BoxMesh12")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh13")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh14")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 1.775, 0)
+mesh = SubResource("BoxMesh15")
+
+[node name="WestWall" type="StaticBody3D" parent="Architecture/Exterior"]
+position = Vector3(0, 0, 13)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Exterior/WestWall"]
+position = Vector3(0, 0.54, 0)
+shape = SubResource("Footprint2")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Exterior/WestWall"]
+position = Vector3(0, 0.54, 0)
+mesh = SubResource("BoxMesh16")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Exterior/WestWall"]
+position = Vector3(0, 0.216, 0)
+mesh = SubResource("BoxMesh17")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Exterior/WestWall"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh18")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Exterior/WestWall"]
+position = Vector3(0, 1.105, 0)
+mesh = SubResource("BoxMesh19")
+
+[node name="EastWall" type="StaticBody3D" parent="Architecture/Exterior"]
+position = Vector3(33, 0, 13)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Exterior/EastWall"]
+position = Vector3(0, 0.54, 0)
+shape = SubResource("Footprint2")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Exterior/EastWall"]
+position = Vector3(0, 0.54, 0)
+mesh = SubResource("BoxMesh16")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Exterior/EastWall"]
+position = Vector3(0, 0.216, 0)
+mesh = SubResource("BoxMesh17")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Exterior/EastWall"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh18")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Exterior/EastWall"]
+position = Vector3(0, 1.105, 0)
+mesh = SubResource("BoxMesh19")
+
+[node name="SouthWest" type="StaticBody3D" parent="Architecture/Exterior"]
+position = Vector3(3.665, 0, 26)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Exterior/SouthWest"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("Footprint3")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Exterior/SouthWest"]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("BoxMesh20")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Exterior/SouthWest"]
+position = Vector3(0, 0.124, 0)
+mesh = SubResource("BoxMesh21")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Exterior/SouthWest"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh22")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Exterior/SouthWest"]
+position = Vector3(0, 0.645, 0)
+mesh = SubResource("BoxMesh23")
+
+[node name="SouthEast" type="StaticBody3D" parent="Architecture/Exterior"]
+position = Vector3(21.835, 0, 26)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Exterior/SouthEast"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("Footprint4")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Exterior/SouthEast"]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("BoxMesh24")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Exterior/SouthEast"]
+position = Vector3(0, 0.124, 0)
+mesh = SubResource("BoxMesh25")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Exterior/SouthEast"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh26")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Exterior/SouthEast"]
+position = Vector3(0, 0.645, 0)
+mesh = SubResource("BoxMesh27")
+
+[node name="Window1Frame" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(3, 1.2, 0.205)
+mesh = SubResource("BoxMesh28")
+
+[node name="Window1Pane" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(3, 1.2, 0.247)
+mesh = SubResource("BoxMesh29")
+
+[node name="Window1Crossbar" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(3, 1.2, 0.271)
+mesh = SubResource("BoxMesh30")
+
+[node name="Window1Mullion" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(3, 1.2, 0.271)
+mesh = SubResource("BoxMesh31")
+
+[node name="Window1Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(2.364, 1.39, 0.274)
+mesh = SubResource("BoxMesh32")
+
+[node name="Window2Frame" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(7, 1.2, 0.205)
+mesh = SubResource("BoxMesh28")
+
+[node name="Window2Pane" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(7, 1.2, 0.247)
+mesh = SubResource("BoxMesh29")
+
+[node name="Window2Crossbar" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(7, 1.2, 0.271)
+mesh = SubResource("BoxMesh30")
+
+[node name="Window2Mullion" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(7, 1.2, 0.271)
+mesh = SubResource("BoxMesh31")
+
+[node name="Window2Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(6.364, 1.39, 0.274)
+mesh = SubResource("BoxMesh32")
+
+[node name="Window3Frame" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(11, 1.2, 0.205)
+mesh = SubResource("BoxMesh28")
+
+[node name="Window3Pane" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(11, 1.2, 0.247)
+mesh = SubResource("BoxMesh29")
+
+[node name="Window3Crossbar" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(11, 1.2, 0.271)
+mesh = SubResource("BoxMesh30")
+
+[node name="Window3Mullion" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(11, 1.2, 0.271)
+mesh = SubResource("BoxMesh31")
+
+[node name="Window3Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(10.364, 1.39, 0.274)
+mesh = SubResource("BoxMesh32")
+
+[node name="Window4Frame" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(21, 1.2, 0.205)
+mesh = SubResource("BoxMesh28")
+
+[node name="Window4Pane" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(21, 1.2, 0.247)
+mesh = SubResource("BoxMesh29")
+
+[node name="Window4Crossbar" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(21, 1.2, 0.271)
+mesh = SubResource("BoxMesh30")
+
+[node name="Window4Mullion" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(21, 1.2, 0.271)
+mesh = SubResource("BoxMesh31")
+
+[node name="Window4Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(20.364, 1.39, 0.274)
+mesh = SubResource("BoxMesh32")
+
+[node name="Window5Frame" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(25, 1.2, 0.205)
+mesh = SubResource("BoxMesh28")
+
+[node name="Window5Pane" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(25, 1.2, 0.247)
+mesh = SubResource("BoxMesh29")
+
+[node name="Window5Crossbar" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(25, 1.2, 0.271)
+mesh = SubResource("BoxMesh30")
+
+[node name="Window5Mullion" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(25, 1.2, 0.271)
+mesh = SubResource("BoxMesh31")
+
+[node name="Window5Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(24.364, 1.39, 0.274)
+mesh = SubResource("BoxMesh32")
+
+[node name="Window6Frame" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(29, 1.2, 0.205)
+mesh = SubResource("BoxMesh28")
+
+[node name="Window6Pane" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(29, 1.2, 0.247)
+mesh = SubResource("BoxMesh29")
+
+[node name="Window6Crossbar" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(29, 1.2, 0.271)
+mesh = SubResource("BoxMesh30")
+
+[node name="Window6Mullion" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(29, 1.2, 0.271)
+mesh = SubResource("BoxMesh31")
+
+[node name="Window6Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(28.364, 1.39, 0.274)
+mesh = SubResource("BoxMesh32")
+
+[node name="EntranceLeft" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(7.46, 0.48, 26)
+mesh = SubResource("BoxMesh33")
+
+[node name="EntranceRight" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(10.54, 0.48, 26)
+mesh = SubResource("BoxMesh33")
+
+[node name="Partitions" type="Node3D" parent="Architecture"]
+
+[node name="WestNorth" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(14, 0, 2.835)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/WestNorth"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("Footprint5")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/WestNorth"]
+position = Vector3(0, 0.56, 0)
+mesh = SubResource("BoxMesh34")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/WestNorth"]
+position = Vector3(0, 0.224, 0)
+mesh = SubResource("BoxMesh35")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/WestNorth"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh36")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/WestNorth"]
+position = Vector3(0, 1.145, 0)
+mesh = SubResource("BoxMesh37")
+
+[node name="WestMiddle" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(14, 0, 10)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/WestMiddle"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("Footprint6")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/WestMiddle"]
+position = Vector3(0, 0.56, 0)
+mesh = SubResource("BoxMesh38")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/WestMiddle"]
+position = Vector3(0, 0.224, 0)
+mesh = SubResource("BoxMesh39")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/WestMiddle"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh40")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/WestMiddle"]
+position = Vector3(0, 1.145, 0)
+mesh = SubResource("BoxMesh41")
+
+[node name="WestSouth" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(14, 0, 16)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/WestSouth"]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("Footprint7")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/WestSouth"]
+position = Vector3(0, 0.52, 0)
+mesh = SubResource("BoxMesh42")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/WestSouth"]
+position = Vector3(0, 0.208, 0)
+mesh = SubResource("BoxMesh43")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/WestSouth"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh44")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/WestSouth"]
+position = Vector3(0, 1.065, 0)
+mesh = SubResource("BoxMesh45")
+
+[node name="EastNorth" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(18, 0, 2.835)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/EastNorth"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("Footprint5")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/EastNorth"]
+position = Vector3(0, 0.56, 0)
+mesh = SubResource("BoxMesh34")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/EastNorth"]
+position = Vector3(0, 0.224, 0)
+mesh = SubResource("BoxMesh35")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/EastNorth"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh36")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/EastNorth"]
+position = Vector3(0, 1.145, 0)
+mesh = SubResource("BoxMesh37")
+
+[node name="EastMiddle" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(18, 0, 10)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/EastMiddle"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("Footprint6")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/EastMiddle"]
+position = Vector3(0, 0.56, 0)
+mesh = SubResource("BoxMesh38")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/EastMiddle"]
+position = Vector3(0, 0.224, 0)
+mesh = SubResource("BoxMesh39")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/EastMiddle"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh40")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/EastMiddle"]
+position = Vector3(0, 1.145, 0)
+mesh = SubResource("BoxMesh41")
+
+[node name="EastSouth" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(18, 0, 16)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/EastSouth"]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("Footprint7")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/EastSouth"]
+position = Vector3(0, 0.52, 0)
+mesh = SubResource("BoxMesh42")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/EastSouth"]
+position = Vector3(0, 0.208, 0)
+mesh = SubResource("BoxMesh43")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/EastSouth"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh44")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/EastSouth"]
+position = Vector3(0, 1.065, 0)
+mesh = SubResource("BoxMesh45")
+
+[node name="SalesHR" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(7, 0, 9)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/SalesHR"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Footprint8")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/SalesHR"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh46")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/SalesHR"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh47")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/SalesHR"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh48")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/SalesHR"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh49")
+
+[node name="AccountsIT" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(25.5, 0, 9)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/AccountsIT"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Footprint9")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/AccountsIT"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh50")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/AccountsIT"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh51")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/AccountsIT"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh52")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/AccountsIT"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh53")
+
+[node name="HRReception" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(7, 0, 17)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/HRReception"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Footprint8")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/HRReception"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh46")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/HRReception"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh47")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/HRReception"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh48")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/HRReception"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh49")
+
+[node name="ITStaffHall" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(25.5, 0, 17)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/ITStaffHall"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Footprint9")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/ITStaffHall"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh50")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/ITStaffHall"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh51")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/ITStaffHall"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh52")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/ITStaffHall"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh53")
+
+[node name="BreakWest" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(19.835, 0, 20)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/BreakWest"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Footprint10")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/BreakWest"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh54")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/BreakWest"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh55")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/BreakWest"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh56")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/BreakWest"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh57")
+
+[node name="BreakEast" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(28.165, 0, 20)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/BreakEast"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Footprint11")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/BreakEast"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh58")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/BreakEast"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BoxMesh59")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/BreakEast"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh60")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/BreakEast"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh61")
+
+[node name="ReceptionEast" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(18, 0, 22.165)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/ReceptionEast"]
+position = Vector3(0, 0.51, 0)
+shape = SubResource("Footprint12")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/ReceptionEast"]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("BoxMesh62")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/ReceptionEast"]
+position = Vector3(0, 0.204, 0)
+mesh = SubResource("BoxMesh63")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/ReceptionEast"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh64")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/ReceptionEast"]
+position = Vector3(0, 1.045, 0)
+mesh = SubResource("BoxMesh65")
+
+[node name="ConsultationNorth" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(6, 0, 10.335)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/ConsultationNorth"]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("Footprint13")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationNorth"]
+position = Vector3(0, 0.375, 0)
+mesh = SubResource("BoxMesh66")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationNorth"]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("BoxMesh67")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationNorth"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh68")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationNorth"]
+position = Vector3(0, 0.775, 0)
+mesh = SubResource("BoxMesh69")
+
+[node name="ConsultationSouth" type="StaticBody3D" parent="Architecture/Partitions"]
+position = Vector3(6, 0, 15.665)
+
+[node name="Footprint" type="CollisionShape3D" parent="Architecture/Partitions/ConsultationSouth"]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("Footprint14")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationSouth"]
+position = Vector3(0, 0.375, 0)
+mesh = SubResource("BoxMesh66")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationSouth"]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("BoxMesh67")
+
+[node name="FootTrim" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationSouth"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("BoxMesh68")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/Partitions/ConsultationSouth"]
+position = Vector3(0, 0.775, 0)
+mesh = SubResource("BoxMesh69")
+
+[node name="DepartmentEntrances" type="Node3D" parent="Architecture"]
+
+[node name="Sales" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(14, 0, 6.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Tread" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/Sales"]
+position = Vector3(0, 0.012, 0)
+mesh = SubResource("BoxMesh70")
+
+[node name="Inside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/Sales"]
+position = Vector3(0, 0.025, -0.35)
+mesh = SubResource("BoxMesh71")
+
+[node name="Outside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/Sales"]
+position = Vector3(0, 0.025, 0.35)
+mesh = SubResource("BoxMesh71")
+
+[node name="Accounting" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(18, 0, 6.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Tread" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/Accounting"]
+position = Vector3(0, 0.012, 0)
+mesh = SubResource("BoxMesh70")
+
+[node name="Inside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/Accounting"]
+position = Vector3(0, 0.025, -0.35)
+mesh = SubResource("BoxMesh72")
+
+[node name="Outside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/Accounting"]
+position = Vector3(0, 0.025, 0.35)
+mesh = SubResource("BoxMesh72")
+
+[node name="HR" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(14, 0, 13.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Tread" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HR"]
+position = Vector3(0, 0.012, 0)
+mesh = SubResource("BoxMesh70")
+
+[node name="Inside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HR"]
+position = Vector3(0, 0.025, -0.35)
+mesh = SubResource("BoxMesh73")
+
+[node name="Outside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HR"]
+position = Vector3(0, 0.025, 0.35)
+mesh = SubResource("BoxMesh73")
+
+[node name="IT" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(18, 0, 13.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Tread" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/IT"]
+position = Vector3(0, 0.012, 0)
+mesh = SubResource("BoxMesh70")
+
+[node name="Inside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/IT"]
+position = Vector3(0, 0.025, -0.35)
+mesh = SubResource("BoxMesh74")
+
+[node name="Outside" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/IT"]
+position = Vector3(0, 0.025, 0.35)
+mesh = SubResource("BoxMesh74")
+
+[node name="BreakRoom" type="MeshInstance3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(22.5, 0.012, 20)
+mesh = SubResource("BoxMesh75")
+
+[node name="BreakRoomNorth" type="MeshInstance3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(22.5, 0.025, 19.64)
+mesh = SubResource("BoxMesh76")
+
+[node name="BreakRoomSouth" type="MeshInstance3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(22.5, 0.025, 20.36)
+mesh = SubResource("BoxMesh76")
+
+[node name="Arrival" type="MeshInstance3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(9, 0.012, 26)
+mesh = SubResource("BoxMesh77")
+
+[node name="ArrivalNorth" type="MeshInstance3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(9, 0.025, 25.64)
+mesh = SubResource("BoxMesh78")
+
+[node name="ArrivalSouth" type="MeshInstance3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(9, 0.025, 26.36)
+mesh = SubResource("BoxMesh78")
+
+[node name="SalesLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(12.15, 0, 7)
+
+[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/SalesLettering"]
+position = Vector3(0, 0.013, 0)
+mesh = SubResource("BoxMesh79")
+
+[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/SalesLettering"]
+position = Vector3(-0.985, 0.027, 0)
+mesh = SubResource("BoxMesh80")
+
+[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/SalesLettering"]
+position = Vector3(0.04, 0.031, 0.01)
+rotation_degrees = Vector3(-90, 0, 0)
+modulate = Color(0.96, 0.94, 0.84, 1)
+outline_size = 0
+font_size = 24
+pixel_size = 0.011
+texture_filter = 1
+text = "SALES"
+cast_shadow = 0
+
+[node name="AccountsLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(20.85, 0, 7)
+
+[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/AccountsLettering"]
+position = Vector3(0, 0.013, 0)
+mesh = SubResource("BoxMesh81")
+
+[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/AccountsLettering"]
+position = Vector3(-1.21, 0.027, 0)
+mesh = SubResource("BoxMesh82")
+
+[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/AccountsLettering"]
+position = Vector3(0.04, 0.031, 0.01)
+rotation_degrees = Vector3(-90, 0, 0)
+modulate = Color(0.96, 0.94, 0.84, 1)
+outline_size = 0
+font_size = 24
+pixel_size = 0.011
+texture_filter = 1
+text = "ACCOUNTING"
+cast_shadow = 0
+
+[node name="HRLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(11.7, 0, 14)
+
+[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HRLettering"]
+position = Vector3(0, 0.013, 0)
+mesh = SubResource("BoxMesh83")
+
+[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HRLettering"]
+position = Vector3(-1.535, 0.027, 0)
+mesh = SubResource("BoxMesh84")
+
+[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/HRLettering"]
+position = Vector3(0.04, 0.031, 0.01)
+rotation_degrees = Vector3(-90, 0, 0)
+modulate = Color(0.96, 0.94, 0.84, 1)
+outline_size = 0
+font_size = 24
+pixel_size = 0.011
+texture_filter = 1
+text = "HUMAN RESOURCES"
+cast_shadow = 0
+
+[node name="ITLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(20.2, 0, 14)
+
+[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ITLettering"]
+position = Vector3(0, 0.013, 0)
+mesh = SubResource("BoxMesh85")
+
+[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ITLettering"]
+position = Vector3(-0.745, 0.027, 0)
+mesh = SubResource("BoxMesh86")
+
+[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/ITLettering"]
+position = Vector3(0.04, 0.031, 0.01)
+rotation_degrees = Vector3(-90, 0, 0)
+modulate = Color(0.96, 0.94, 0.84, 1)
+outline_size = 0
+font_size = 24
+pixel_size = 0.011
+texture_filter = 1
+text = "IT"
+cast_shadow = 0
+
+[node name="BreakRoomPlaque" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(25.6, 0.79, 20.195)
+rotation_degrees = Vector3(-55, 0, 0)
+
+[node name="SignBacking" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/BreakRoomPlaque"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("BoxMesh87")
+
+[node name="Accent" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/BreakRoomPlaque"]
+position = Vector3(-1.26, 0, 0.026)
+mesh = SubResource("BoxMesh88")
+
+[node name="Name" type="Label3D" parent="Architecture/DepartmentEntrances/BreakRoomPlaque"]
+position = Vector3(0.04, 0.02, 0.034)
+modulate = Color(0.96, 0.94, 0.84, 1)
+outline_size = 0
+font_size = 25
+pixel_size = 0.011
+texture_filter = 1
+text = "BREAK ROOM"
+
+[node name="ReceptionLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
+position = Vector3(14.95, 0, 19)
+
+[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ReceptionLettering"]
+position = Vector3(0, 0.013, 0)
+mesh = SubResource("BoxMesh89")
+
+[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ReceptionLettering"]
+position = Vector3(-1.15, 0.027, 0)
+mesh = SubResource("BoxMesh86")
+
+[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/ReceptionLettering"]
+position = Vector3(0.04, 0.031, 0.01)
+rotation_degrees = Vector3(-90, 0, 0)
+modulate = Color(0.96, 0.94, 0.84, 1)
+outline_size = 0
+font_size = 24
+pixel_size = 0.011
+texture_filter = 1
+text = "RECEPTION"
+cast_shadow = 0
+
+[node name="Departments" type="Node3D" parent="."]
+
+[node name="Sales" type="Node3D" parent="Departments"]
+
+[node name="Outbound" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(2.5, 0, 2)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/Outbound"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/Outbound"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Sales/Outbound/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Inbound" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(6.5, 0, 2)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/Inbound"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/Inbound"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Sales/Inbound/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Prospecting" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(10.5, 0, 2)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/Prospecting"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/Prospecting"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Sales/Prospecting/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Renewals" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(2.5, 0, 5)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/Renewals"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/Renewals"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Sales/Renewals/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Retention" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(6.5, 0, 5)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/Retention"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/Retention"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Sales/Retention/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Pipeline" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(10.5, 0, 5)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/Pipeline"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/Pipeline"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Sales/Pipeline/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="NorthChair1" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(2, 0, 3)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/NorthChair1"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/NorthChair1"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Sales/NorthChair1/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Sales/NorthChair1/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Sales/NorthChair1/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Sales/NorthChair1/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Sales/NorthChair1/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="NorthChair2" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(6, 0, 3)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/NorthChair2"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/NorthChair2"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Sales/NorthChair2/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Sales/NorthChair2/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Sales/NorthChair2/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Sales/NorthChair2/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Sales/NorthChair2/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="NorthChair3" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(10, 0, 3)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/NorthChair3"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/NorthChair3"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Sales/NorthChair3/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Sales/NorthChair3/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Sales/NorthChair3/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Sales/NorthChair3/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Sales/NorthChair3/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="SouthChair1" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(3, 0, 6)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/SouthChair1"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/SouthChair1"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Sales/SouthChair1/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Sales/SouthChair1/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Sales/SouthChair1/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Sales/SouthChair1/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Sales/SouthChair1/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="SouthChair2" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(7, 0, 6)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/SouthChair2"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/SouthChair2"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Sales/SouthChair2/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Sales/SouthChair2/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Sales/SouthChair2/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Sales/SouthChair2/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Sales/SouthChair2/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="SouthChair3" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(11, 0, 6)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/SouthChair3"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/SouthChair3"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Sales/SouthChair3/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Sales/SouthChair3/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Sales/SouthChair3/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Sales/SouthChair3/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Sales/SouthChair3/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="QuotaPlant" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(1, 0, 1)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/QuotaPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/QuotaPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/Sales/QuotaPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/Sales/QuotaPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/Sales/QuotaPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/Sales/QuotaPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/Sales/QuotaPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/Sales/QuotaPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="GoalPlant" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(13, 0, 8)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/GoalPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/GoalPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/Sales/GoalPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/Sales/GoalPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/Sales/GoalPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/Sales/GoalPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/Sales/GoalPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/Sales/GoalPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="PitchMaterials" type="StaticBody3D" parent="Departments/Sales"]
+position = Vector3(2.5, 0, 8)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Sales/PitchMaterials"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint17")
+
+[node name="Visuals" type="Node3D" parent="Departments/Sales/PitchMaterials"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Sales/PitchMaterials/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh114")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/Sales/PitchMaterials/Visuals"]
+position = Vector3(-0.84, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/Sales/PitchMaterials/Visuals"]
+position = Vector3(0.84, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/Sales/PitchMaterials/Visuals"]
+position = Vector3(-0.84, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/Sales/PitchMaterials/Visuals"]
+position = Vector3(0.84, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Brochures" type="MeshInstance3D" parent="Departments/Sales/PitchMaterials/Visuals"]
+position = Vector3(0, 0.88, 0)
+mesh = SubResource("BoxMesh116")
+rotation_degrees = Vector3(0, 9, 0)
+
+[node name="Accounting" type="Node3D" parent="Departments"]
+
+[node name="AccountsDesk" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(20.5, 0, 2)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/AccountsDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/AccountsDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Accounting/AccountsDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="PayrollDesk" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(25.5, 0, 2)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/PayrollDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/PayrollDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Accounting/PayrollDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="AuditDesk" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(29.5, 0, 2)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/AuditDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/AuditDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/Accounting/AuditDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Chair1" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(20, 0, 3)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/Chair1"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/Chair1"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Accounting/Chair1/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Accounting/Chair1/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Accounting/Chair1/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Accounting/Chair1/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Accounting/Chair1/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="Chair2" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(25, 0, 3)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/Chair2"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/Chair2"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Accounting/Chair2/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Accounting/Chair2/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Accounting/Chair2/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Accounting/Chair2/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Accounting/Chair2/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="Chair3" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(29, 0, 3)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/Chair3"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/Chair3"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Accounting/Chair3/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Accounting/Chair3/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Accounting/Chair3/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Accounting/Chair3/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Accounting/Chair3/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="ReconciliationTable" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(23, 0, 5)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/ReconciliationTable"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint18")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/ReconciliationTable"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh117")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(-1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(-1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Ledger" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(-0.5, 0.87, 0.02)
+mesh = SubResource("BoxMesh118")
+rotation_degrees = Vector3(0, 9, 0)
+
+[node name="Receipts" type="MeshInstance3D" parent="Departments/Accounting/ReconciliationTable/Visuals"]
+position = Vector3(0.51, 0.885, -0.02)
+mesh = SubResource("BoxMesh119")
+rotation_degrees = Vector3(0, -6, 0)
+
+[node name="FilingCabinet1" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(32, 0, 5)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/FilingCabinet1"]
+position = Vector3(0, 0.695, 0)
+shape = SubResource("Footprint19")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/FilingCabinet1"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("BoxMesh120")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 0.25, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle1" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 0.295, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 0.68, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle2" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 0.725, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 1.11, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle3" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet1/Visuals"]
+position = Vector3(0, 1.155, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="FilingCabinet2" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(32, 0, 6)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/FilingCabinet2"]
+position = Vector3(0, 0.695, 0)
+shape = SubResource("Footprint19")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/FilingCabinet2"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("BoxMesh120")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 0.25, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle1" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 0.295, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 0.68, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle2" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 0.725, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 1.11, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle3" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet2/Visuals"]
+position = Vector3(0, 1.155, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="FilingCabinet3" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(32, 0, 7)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/FilingCabinet3"]
+position = Vector3(0, 0.695, 0)
+shape = SubResource("Footprint19")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/FilingCabinet3"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("BoxMesh120")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 0.25, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle1" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 0.295, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 0.68, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle2" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 0.725, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 1.11, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle3" type="MeshInstance3D" parent="Departments/Accounting/FilingCabinet3/Visuals"]
+position = Vector3(0, 1.155, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Pothos" type="StaticBody3D" parent="Departments/Accounting"]
+position = Vector3(31, 0, 1)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Accounting/Pothos"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Accounting/Pothos"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/Accounting/Pothos/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/Accounting/Pothos/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/Accounting/Pothos/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/Accounting/Pothos/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/Accounting/Pothos/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/Accounting/Pothos/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="HumanResources" type="Node3D" parent="Departments"]
+
+[node name="BenefitsDesk" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(2.5, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/BenefitsDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/BenefitsDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="ComplianceDesk" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(9.5, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/ComplianceDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/ComplianceDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="BenefitsChair" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(3, 0, 12)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/BenefitsChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/BenefitsChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/HumanResources/BenefitsChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="ComplianceChair" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(10, 0, 12)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/ComplianceChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/ComplianceChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/HumanResources/ComplianceChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="ConsultationTable" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(3, 0, 14)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/ConsultationTable"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint18")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/ConsultationTable"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh117")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(-1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(-1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Handbook" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(-0.41, 0.89, 0.02)
+mesh = SubResource("BoxMesh123")
+rotation_degrees = Vector3(0, 13, 0)
+
+[node name="MeetingMug" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(0.52, 0.935, -0.13)
+mesh = SubResource("CylinderMesh124")
+
+[node name="MeetingMugCoffee" type="MeshInstance3D" parent="Departments/HumanResources/ConsultationTable/Visuals"]
+position = Vector3(0.52, 1.01, -0.13)
+mesh = SubResource("CylinderMesh125")
+
+[node name="WaitingSofa" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(2.5, 0, 16)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/WaitingSofa"]
+position = Vector3(0, 0.435, 0)
+shape = SubResource("Footprint20")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/WaitingSofa"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Base" type="MeshInstance3D" parent="Departments/HumanResources/WaitingSofa/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("BoxMesh126")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/HumanResources/WaitingSofa/Visuals"]
+position = Vector3(0, 0.64, -0.32)
+mesh = SubResource("BoxMesh127")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/HumanResources/WaitingSofa/Visuals"]
+position = Vector3(0, 0.48, 0.05)
+mesh = SubResource("BoxMesh128")
+
+[node name="BackCushion" type="MeshInstance3D" parent="Departments/HumanResources/WaitingSofa/Visuals"]
+position = Vector3(0, 0.68, -0.18)
+mesh = SubResource("BoxMesh129")
+
+[node name="LeftArm" type="MeshInstance3D" parent="Departments/HumanResources/WaitingSofa/Visuals"]
+position = Vector3(-0.84, 0.56, 0.055)
+mesh = SubResource("BoxMesh130")
+
+[node name="RightArm" type="MeshInstance3D" parent="Departments/HumanResources/WaitingSofa/Visuals"]
+position = Vector3(0.84, 0.56, 0.055)
+mesh = SubResource("BoxMesh130")
+
+[node name="EmployeeRecords" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(12, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/EmployeeRecords"]
+position = Vector3(0, 0.695, 0)
+shape = SubResource("Footprint19")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/EmployeeRecords"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("BoxMesh120")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 0.25, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle1" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 0.295, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 0.68, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle2" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 0.725, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 1.11, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle3" type="MeshInstance3D" parent="Departments/HumanResources/EmployeeRecords/Visuals"]
+position = Vector3(0, 1.155, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="FloorPlant" type="StaticBody3D" parent="Departments/HumanResources"]
+position = Vector3(8, 0, 16)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/HumanResources/FloorPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/HumanResources/FloorPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/HumanResources/FloorPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/HumanResources/FloorPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/HumanResources/FloorPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/HumanResources/FloorPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/HumanResources/FloorPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/HumanResources/FloorPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="IT" type="Node3D" parent="Departments"]
+
+[node name="SupportDesk" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(20.5, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/SupportDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/SupportDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/IT/SupportDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="SystemsDesk" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(24.5, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/SystemsDesk"]
+position = Vector3(0, 0.485, 0)
+shape = SubResource("Footprint15")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/SystemsDesk"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BoxMesh90")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0, 0.843, 0.45)
+mesh = SubResource("BoxMesh91")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.72, 0.39, -0.02)
+mesh = SubResource("BoxMesh92")
+
+[node name="Support" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.89, 0.39, 0)
+mesh = SubResource("BoxMesh93")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.72, 0.27, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull1" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.72, 0.295, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.72, 0.55, 0.392)
+mesh = SubResource("BoxMesh94")
+
+[node name="Pull2" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.72, 0.575, 0.413)
+mesh = SubResource("BoxMesh95")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 0.992, -0.13)
+mesh = SubResource("BoxMesh96")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 1.14, -0.17)
+mesh = SubResource("BoxMesh97")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 1.33, -0.19)
+mesh = SubResource("BoxMesh98")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 1.34, -0.143)
+mesh = SubResource("BoxMesh99")
+
+[node name="ScreenToolbar" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 1.48, -0.126)
+mesh = SubResource("BoxMesh100")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 0.993, 0.23)
+mesh = SubResource("BoxMesh101")
+
+[node name="KeyRows" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(-0.17, 1.016, 0.226)
+mesh = SubResource("BoxMesh102")
+
+[node name="Mouse" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.24, 0.993, 0.25)
+mesh = SubResource("BoxMesh103")
+
+[node name="Folder" type="MeshInstance3D" parent="Departments/IT/SystemsDesk/Visuals"]
+position = Vector3(0.6, 0.983, -0.025)
+mesh = SubResource("BoxMesh104")
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="SupportChair" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(20, 0, 12)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/SupportChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/SupportChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/IT/SupportChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/IT/SupportChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/IT/SupportChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/IT/SupportChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/IT/SupportChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="SystemsChair" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(24, 0, 12)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/SystemsChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/SystemsChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/IT/SystemsChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/IT/SystemsChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/IT/SystemsChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/IT/SystemsChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/IT/SystemsChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="Server1" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(30, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/Server1"]
+position = Vector3(0, 0.785, 0)
+shape = SubResource("Footprint21")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/Server1"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Cabinet" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0, 0.79, 0)
+mesh = SubResource("BoxMesh131")
+
+[node name="Panel1" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0, 0.25, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent1" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(-0.083, 0.25, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status1" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0.25, 0.25, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel2" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0, 0.52, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent2" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(-0.083, 0.52, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status2" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0.25, 0.52, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel3" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0, 0.79, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent3" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(-0.083, 0.79, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status3" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0.25, 0.79, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel4" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0, 1.06, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent4" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(-0.083, 1.06, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status4" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0.25, 1.06, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel5" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0, 1.33, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent5" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(-0.083, 1.33, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status5" type="MeshInstance3D" parent="Departments/IT/Server1/Visuals"]
+position = Vector3(0.25, 1.33, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Server2" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(31, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/Server2"]
+position = Vector3(0, 0.785, 0)
+shape = SubResource("Footprint21")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/Server2"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Cabinet" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0, 0.79, 0)
+mesh = SubResource("BoxMesh131")
+
+[node name="Panel1" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0, 0.25, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent1" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(-0.083, 0.25, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status1" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0.25, 0.25, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel2" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0, 0.52, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent2" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(-0.083, 0.52, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status2" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0.25, 0.52, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel3" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0, 0.79, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent3" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(-0.083, 0.79, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status3" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0.25, 0.79, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel4" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0, 1.06, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent4" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(-0.083, 1.06, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status4" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0.25, 1.06, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel5" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0, 1.33, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent5" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(-0.083, 1.33, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status5" type="MeshInstance3D" parent="Departments/IT/Server2/Visuals"]
+position = Vector3(0.25, 1.33, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Server3" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(32, 0, 11)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/Server3"]
+position = Vector3(0, 0.785, 0)
+shape = SubResource("Footprint21")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/Server3"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Cabinet" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0, 0.79, 0)
+mesh = SubResource("BoxMesh131")
+
+[node name="Panel1" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0, 0.25, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent1" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(-0.083, 0.25, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status1" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0.25, 0.25, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel2" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0, 0.52, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent2" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(-0.083, 0.52, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status2" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0.25, 0.52, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel3" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0, 0.79, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent3" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(-0.083, 0.79, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status3" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0.25, 0.79, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel4" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0, 1.06, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent4" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(-0.083, 1.06, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status4" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0.25, 1.06, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="Panel5" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0, 1.33, 0.408)
+mesh = SubResource("BoxMesh132")
+
+[node name="Vent5" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(-0.083, 1.33, 0.424)
+mesh = SubResource("BoxMesh133")
+
+[node name="Status5" type="MeshInstance3D" parent="Departments/IT/Server3/Visuals"]
+position = Vector3(0.25, 1.33, 0.428)
+mesh = SubResource("BoxMesh134")
+
+[node name="SpareParts" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(32, 0, 15)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/SpareParts"]
+position = Vector3(0, 0.695, 0)
+shape = SubResource("Footprint19")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/SpareParts"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("BoxMesh120")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 0.25, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle1" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 0.295, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 0.68, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle2" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 0.725, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 1.11, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle3" type="MeshInstance3D" parent="Departments/IT/SpareParts/Visuals"]
+position = Vector3(0, 1.155, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="RepairBench" type="StaticBody3D" parent="Departments/IT"]
+position = Vector3(28, 0, 14)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/IT/RepairBench"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint18")
+
+[node name="Visuals" type="Node3D" parent="Departments/IT/RepairBench"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh117")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(-1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(-1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="SpareComputer" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(-0.48, 1.05, -0.1)
+mesh = SubResource("BoxMesh135")
+
+[node name="PartsTray" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(0.55, 0.93, 0.02)
+mesh = SubResource("BoxMesh136")
+
+[node name="LooseCable" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(0.07, 0.87, 0.15)
+mesh = SubResource("BoxMesh137")
+rotation_degrees = Vector3(0, 26, 0)
+
+[node name="Reception" type="Node3D" parent="Departments"]
+
+[node name="ReceptionCounter" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(11.5, 0, 21)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/ReceptionCounter"]
+position = Vector3(0, 0.61, 0)
+shape = SubResource("Footprint22")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/ReceptionCounter"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Front" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(0, 0.52, 0.21)
+mesh = SubResource("BoxMesh138")
+
+[node name="CounterTop" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(0, 1.05, 0)
+mesh = SubResource("BoxMesh139")
+
+[node name="LowerTrim" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(0, 0.12, 0.438)
+mesh = SubResource("BoxMesh140")
+
+[node name="FrontInset" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(0, 0.55, 0.45)
+mesh = SubResource("BoxMesh141")
+
+[node name="MonitorFoot" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(-0.62, 1.16, -0.16)
+mesh = SubResource("BoxMesh142")
+
+[node name="Monitor" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(-0.62, 1.44, -0.2)
+mesh = SubResource("BoxMesh143")
+
+[node name="Screen" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(-0.62, 1.44, -0.263)
+mesh = SubResource("BoxMesh144")
+
+[node name="SignInBook" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(0.74, 1.147, 0.17)
+mesh = SubResource("BoxMesh145")
+rotation_degrees = Vector3(0, 14, 0)
+
+[node name="Bell" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(1.48, 1.203, 0.22)
+mesh = SubResource("CylinderMesh146")
+
+[node name="BellButton" type="MeshInstance3D" parent="Departments/Reception/ReceptionCounter/Visuals"]
+position = Vector3(1.48, 1.293, 0.22)
+mesh = SubResource("CylinderMesh147")
+
+[node name="CounterChair" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(11, 0, 20)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/CounterChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/CounterChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/Reception/CounterChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/Reception/CounterChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Reception/CounterChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Reception/CounterChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/Reception/CounterChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="VisitorSofa" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(4, 0, 21)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/VisitorSofa"]
+position = Vector3(0, 0.435, 0)
+shape = SubResource("Footprint23")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/VisitorSofa"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Base" type="MeshInstance3D" parent="Departments/Reception/VisitorSofa/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("BoxMesh148")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Reception/VisitorSofa/Visuals"]
+position = Vector3(0, 0.64, -0.32)
+mesh = SubResource("BoxMesh149")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Reception/VisitorSofa/Visuals"]
+position = Vector3(0, 0.48, 0.05)
+mesh = SubResource("BoxMesh150")
+
+[node name="BackCushion" type="MeshInstance3D" parent="Departments/Reception/VisitorSofa/Visuals"]
+position = Vector3(0, 0.68, -0.18)
+mesh = SubResource("BoxMesh151")
+
+[node name="LeftArm" type="MeshInstance3D" parent="Departments/Reception/VisitorSofa/Visuals"]
+position = Vector3(-1.34, 0.56, 0.055)
+mesh = SubResource("BoxMesh130")
+
+[node name="RightArm" type="MeshInstance3D" parent="Departments/Reception/VisitorSofa/Visuals"]
+position = Vector3(1.34, 0.56, 0.055)
+mesh = SubResource("BoxMesh130")
+
+[node name="WaitingBench" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(2.5, 0, 24)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/WaitingBench"]
+position = Vector3(0, 0.435, 0)
+shape = SubResource("Footprint20")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/WaitingBench"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Base" type="MeshInstance3D" parent="Departments/Reception/WaitingBench/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("BoxMesh126")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/Reception/WaitingBench/Visuals"]
+position = Vector3(0, 0.64, -0.32)
+mesh = SubResource("BoxMesh127")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/Reception/WaitingBench/Visuals"]
+position = Vector3(0, 0.48, 0.05)
+mesh = SubResource("BoxMesh128")
+
+[node name="BackCushion" type="MeshInstance3D" parent="Departments/Reception/WaitingBench/Visuals"]
+position = Vector3(0, 0.68, -0.18)
+mesh = SubResource("BoxMesh129")
+
+[node name="LeftArm" type="MeshInstance3D" parent="Departments/Reception/WaitingBench/Visuals"]
+position = Vector3(-0.84, 0.56, 0.055)
+mesh = SubResource("BoxMesh130")
+
+[node name="RightArm" type="MeshInstance3D" parent="Departments/Reception/WaitingBench/Visuals"]
+position = Vector3(0.84, 0.56, 0.055)
+mesh = SubResource("BoxMesh130")
+
+[node name="MagazineTable" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(5.5, 0, 23)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/MagazineTable"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint17")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/MagazineTable"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/Reception/MagazineTable/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh114")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/Reception/MagazineTable/Visuals"]
+position = Vector3(-0.84, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/Reception/MagazineTable/Visuals"]
+position = Vector3(0.84, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/Reception/MagazineTable/Visuals"]
+position = Vector3(-0.84, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/Reception/MagazineTable/Visuals"]
+position = Vector3(0.84, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Magazines" type="MeshInstance3D" parent="Departments/Reception/MagazineTable/Visuals"]
+position = Vector3(0, 0.87, 0)
+mesh = SubResource("BoxMesh152")
+rotation_degrees = Vector3(0, -11, 0)
+
+[node name="LobbyPlant" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(2, 0, 19)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/LobbyPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/LobbyPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/Reception/LobbyPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/Reception/LobbyPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/Reception/LobbyPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/Reception/LobbyPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/Reception/LobbyPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/Reception/LobbyPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="EntryPlant" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(14, 0, 25)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/EntryPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/EntryPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/Reception/EntryPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/Reception/EntryPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/Reception/EntryPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/Reception/EntryPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/Reception/EntryPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/Reception/EntryPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="VisitorRecords" type="StaticBody3D" parent="Departments/Reception"]
+position = Vector3(13, 0, 19)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/Reception/VisitorRecords"]
+position = Vector3(0, 0.695, 0)
+shape = SubResource("Footprint19")
+
+[node name="Visuals" type="Node3D" parent="Departments/Reception/VisitorRecords"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("BoxMesh120")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 0.25, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle1" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 0.295, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 0.68, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle2" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 0.725, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 1.11, 0.45)
+mesh = SubResource("BoxMesh121")
+
+[node name="Handle3" type="MeshInstance3D" parent="Departments/Reception/VisitorRecords/Visuals"]
+position = Vector3(0, 1.155, 0.49)
+mesh = SubResource("BoxMesh122")
+
+[node name="EntryRunner" type="MeshInstance3D" parent="Departments/Reception"]
+position = Vector3(9, 0.018, 25.08)
+mesh = SubResource("BoxMesh153")
+
+[node name="RunnerInset" type="MeshInstance3D" parent="Departments/Reception"]
+position = Vector3(9, 0.033, 25.08)
+mesh = SubResource("BoxMesh154")
+
+[node name="BreakRoom" type="Node3D" parent="Departments"]
+
+[node name="Kitchenette" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(29, 0, 21)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/Kitchenette"]
+position = Vector3(0, 0.505, 0)
+shape = SubResource("Footprint24")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/Kitchenette"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="BaseCabinets" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0, 0.49, 0)
+mesh = SubResource("BoxMesh155")
+
+[node name="Worktop" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("BoxMesh156")
+
+[node name="CabinetDoor1" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-2, 0.48, 0.455)
+mesh = SubResource("BoxMesh157")
+
+[node name="CabinetPull1" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-1.78, 0.7, 0.486)
+mesh = SubResource("BoxMesh158")
+
+[node name="CabinetDoor2" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-1, 0.48, 0.455)
+mesh = SubResource("BoxMesh157")
+
+[node name="CabinetPull2" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-0.78, 0.7, 0.486)
+mesh = SubResource("BoxMesh158")
+
+[node name="CabinetDoor3" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0, 0.48, 0.455)
+mesh = SubResource("BoxMesh157")
+
+[node name="CabinetPull3" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0.22, 0.7, 0.486)
+mesh = SubResource("BoxMesh158")
+
+[node name="CabinetDoor4" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(1, 0.48, 0.455)
+mesh = SubResource("BoxMesh157")
+
+[node name="CabinetPull4" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(1.22, 0.7, 0.486)
+mesh = SubResource("BoxMesh158")
+
+[node name="CabinetDoor5" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(2, 0.48, 0.455)
+mesh = SubResource("BoxMesh157")
+
+[node name="CabinetPull5" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(2.22, 0.7, 0.486)
+mesh = SubResource("BoxMesh158")
+
+[node name="Sink" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-1.6, 1.068, 0)
+mesh = SubResource("BoxMesh159")
+
+[node name="Basin" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-1.6, 1.081, 0)
+mesh = SubResource("BoxMesh160")
+
+[node name="Tap" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(-1.6, 1.18, -0.21)
+mesh = SubResource("CylinderMesh161")
+
+[node name="Microwave" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0.62, 1.27, -0.11)
+mesh = SubResource("BoxMesh162")
+
+[node name="MicrowaveDoor" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0.53, 1.27, 0.216)
+mesh = SubResource("BoxMesh163")
+
+[node name="MicrowaveDisplay" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(0.91, 1.37, 0.229)
+mesh = SubResource("BoxMesh164")
+
+[node name="CoffeeMachine" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(1.85, 1.29, -0.13)
+mesh = SubResource("BoxMesh165")
+
+[node name="CounterMug" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(1.85, 1.135, 0.24)
+mesh = SubResource("CylinderMesh124")
+
+[node name="CounterMugCoffee" type="MeshInstance3D" parent="Departments/BreakRoom/Kitchenette/Visuals"]
+position = Vector3(1.85, 1.21, 0.24)
+mesh = SubResource("CylinderMesh125")
+
+[node name="LunchTable" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(23, 0, 23)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/LunchTable"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint18")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/LunchTable"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh166")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(-1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(1.34, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(-1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(1.34, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="ForgottenMug" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(-0.52, 0.935, 0.06)
+mesh = SubResource("CylinderMesh124")
+
+[node name="ForgottenMugCoffee" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(-0.52, 1.01, 0.06)
+mesh = SubResource("CylinderMesh125")
+
+[node name="LunchBox" type="MeshInstance3D" parent="Departments/BreakRoom/LunchTable/Visuals"]
+position = Vector3(0.62, 0.95, -0.03)
+mesh = SubResource("BoxMesh167")
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="CoffeeTable" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(28.5, 0, 24)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/CoffeeTable"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Footprint17")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/CoffeeTable"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Surface" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("BoxMesh168")
+
+[node name="Leg1" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(-0.84, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg2" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(0.84, 0.37, -0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg3" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(-0.84, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="Leg4" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(0.84, 0.37, 0.34)
+mesh = SubResource("BoxMesh115")
+
+[node name="SecondMug" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(0.22, 0.935, 0.12)
+mesh = SubResource("CylinderMesh124")
+
+[node name="SecondMugCoffee" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeTable/Visuals"]
+position = Vector3(0.22, 1.01, 0.12)
+mesh = SubResource("CylinderMesh125")
+
+[node name="LunchChair" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(24, 0, 24)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/LunchChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/LunchChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/BreakRoom/LunchChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/BreakRoom/LunchChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/BreakRoom/LunchChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/BreakRoom/LunchChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/BreakRoom/LunchChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="CoffeeChair" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(28, 0, 25)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/CoffeeChair"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/CoffeeChair"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Post" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeChair/Visuals"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("CylinderMesh105")
+
+[node name="Foot" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeChair/Visuals"]
+position = Vector3(0, 0.063, 0)
+mesh = SubResource("BoxMesh106")
+
+[node name="Seat" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeChair/Visuals"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BoxMesh107")
+
+[node name="Back" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeChair/Visuals"]
+position = Vector3(0, 0.73, 0.25)
+mesh = SubResource("BoxMesh108")
+
+[node name="BackPad" type="MeshInstance3D" parent="Departments/BreakRoom/CoffeeChair/Visuals"]
+position = Vector3(0, 0.74, 0.177)
+mesh = SubResource("BoxMesh109")
+
+[node name="VendingMachine" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(31, 0, 24)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/VendingMachine"]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("Footprint25")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/VendingMachine"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Cabinet" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("BoxMesh169")
+
+[node name="GlassFront" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(-0.09, 1.06, 0.448)
+mesh = SubResource("BoxMesh170")
+
+[node name="Tray1" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(-0.09, 0.75, 0.494)
+mesh = SubResource("BoxMesh171")
+
+[node name="Tray2" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(-0.09, 1.02, 0.494)
+mesh = SubResource("BoxMesh172")
+
+[node name="Tray3" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(-0.09, 1.29, 0.494)
+mesh = SubResource("BoxMesh171")
+
+[node name="CoinSlot" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(0.31, 0.84, 0.476)
+mesh = SubResource("BoxMesh173")
+
+[node name="Dispenser" type="MeshInstance3D" parent="Departments/BreakRoom/VendingMachine/Visuals"]
+position = Vector3(0, 0.33, 0.447)
+mesh = SubResource("BoxMesh174")
+
+[node name="BreakPlant" type="StaticBody3D" parent="Departments/BreakRoom"]
+position = Vector3(20, 0, 25)
+
+[node name="Footprint" type="CollisionShape3D" parent="Departments/BreakRoom/BreakPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="Departments/BreakRoom/BreakPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="Departments/BreakRoom/BreakPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="Departments/BreakRoom/BreakPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="Departments/BreakRoom/BreakPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="Departments/BreakRoom/BreakPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="Departments/BreakRoom/BreakPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="Departments/BreakRoom/BreakPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="CorridorProps" type="Node3D" parent="."]
+
+[node name="NorthHallPlant" type="StaticBody3D" parent="CorridorProps"]
+position = Vector3(15, 0, 1)
+
+[node name="Footprint" type="CollisionShape3D" parent="CorridorProps/NorthHallPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="CorridorProps/NorthHallPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="CorridorProps/NorthHallPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="CorridorProps/NorthHallPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="CorridorProps/NorthHallPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="CorridorProps/NorthHallPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="CorridorProps/NorthHallPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="CorridorProps/NorthHallPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="EastHallPlant" type="StaticBody3D" parent="CorridorProps"]
+position = Vector3(32, 0, 19)
+
+[node name="Footprint" type="CollisionShape3D" parent="CorridorProps/EastHallPlant"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Footprint16")
+
+[node name="Visuals" type="Node3D" parent="CorridorProps/EastHallPlant"]
+scale = Vector3(0.90, 0.78, 0.90)
+
+[node name="Pot" type="MeshInstance3D" parent="CorridorProps/EastHallPlant/Visuals"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("CylinderMesh110")
+
+[node name="Soil" type="MeshInstance3D" parent="CorridorProps/EastHallPlant/Visuals"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("CylinderMesh111")
+
+[node name="Leaves1" type="MeshInstance3D" parent="CorridorProps/EastHallPlant/Visuals"]
+position = Vector3(0, 0.76, 0)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves2" type="MeshInstance3D" parent="CorridorProps/EastHallPlant/Visuals"]
+position = Vector3(-0.21, 0.68, 0.07)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves3" type="MeshInstance3D" parent="CorridorProps/EastHallPlant/Visuals"]
+position = Vector3(0.19, 0.62, 0.12)
+mesh = SubResource("SphereMesh112")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="Leaves4" type="MeshInstance3D" parent="CorridorProps/EastHallPlant/Visuals"]
+position = Vector3(0.08, 0.72, -0.16)
+mesh = SubResource("SphereMesh113")
+scale = Vector3(0.88, 1, 0.84)
+
+[node name="PictureFrame1" type="MeshInstance3D" parent="CorridorProps"]
+position = Vector3(15.85, 1.23, 0.25)
+mesh = SubResource("BoxMesh175")
+
+[node name="PictureMat1" type="MeshInstance3D" parent="CorridorProps"]
+position = Vector3(15.85, 1.23, 0.28)
+mesh = SubResource("BoxMesh176")
+
+[node name="PictureShape1" type="MeshInstance3D" parent="CorridorProps"]
+position = Vector3(15.85, 1.23, 0.295)
+mesh = SubResource("BoxMesh177")
+rotation_degrees = Vector3(0, 0, 11)
+
+[node name="PictureFrame2" type="MeshInstance3D" parent="CorridorProps"]
+position = Vector3(17.05, 1.23, 0.25)
+mesh = SubResource("BoxMesh175")
+
+[node name="PictureMat2" type="MeshInstance3D" parent="CorridorProps"]
+position = Vector3(17.05, 1.23, 0.28)
+mesh = SubResource("BoxMesh176")
+
+[node name="PictureShape2" type="MeshInstance3D" parent="CorridorProps"]
+position = Vector3(17.05, 1.23, 0.295)
+mesh = SubResource("BoxMesh178")
+rotation_degrees = Vector3(0, 0, 11)
