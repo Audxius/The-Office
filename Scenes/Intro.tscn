@@ -9,30 +9,42 @@
 [ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficeWorkTable.tscn" id="worktable"]
 
 [sub_resource type="StandardMaterial3D" id="Metal"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.12, 0.17, 0.19, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Paper"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.68, 0.71, 0.64, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="TubeOff"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.31, 0.35, 0.34, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="TubeCool"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.68, 0.88, 1, 1)
-roughness = 0.87
+roughness = 0.5
 shading_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="TubeWarm"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(1, 0.81, 0.56, 1)
-roughness = 0.87
+roughness = 0.5
 shading_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="DeskPanelMaterial"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.18, 0.228, 0.22, 1)
-roughness = 0.66
+roughness = 0.5
 
 [sub_resource type="BoxMesh" id="DeskPanel"]
 material = SubResource("DeskPanelMaterial")

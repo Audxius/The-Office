@@ -1,16 +1,22 @@
 [gd_scene format=3]
 
 [sub_resource type="StandardMaterial3D" id="Steel"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.18, 0.228, 0.22, 1)
-roughness = 0.66
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Oak"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.48, 0.29, 0.15, 1)
-roughness = 0.73
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="OakEdge"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.27, 0.16, 0.098, 1)
-roughness = 0.71
+roughness = 0.5
 
 [sub_resource type="BoxMesh" id="MeshTop"]
 material = SubResource("Oak")

@@ -2,32 +2,46 @@
 [ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficeWorkstation.tscn" id="workstation"]
 
 [sub_resource type="StandardMaterial3D" id="Carpet"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.14, 0.2, 0.23, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="CarpetSeam"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.105, 0.15, 0.18, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Aisle"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.23, 0.3, 0.32, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Wall"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.37, 0.42, 0.4, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Trim"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.09, 0.16, 0.18, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Ceiling"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.22, 0.28, 0.29, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Metal"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.12, 0.17, 0.19, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="BoxMesh" id="Carpet0"]
 size = Vector3(12, 0.24, 16)

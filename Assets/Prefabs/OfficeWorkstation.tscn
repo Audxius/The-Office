@@ -3,24 +3,34 @@
 [ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficePC.tscn" id="pc"]
 
 [sub_resource type="StandardMaterial3D" id="Frame"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.064, 0.102, 0.107, 1)
 roughness = 0.62
 
 [sub_resource type="StandardMaterial3D" id="Steel"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.18, 0.228, 0.22, 1)
-roughness = 0.66
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="OakEdge"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.27, 0.16, 0.098, 1)
-roughness = 0.71
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Graphite"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.075, 0.108, 0.122, 1)
 roughness = 0.59
 
 [sub_resource type="StandardMaterial3D" id="Cushion"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.14, 0.24, 0.25, 1)
-roughness = 0.93
+roughness = 0.5
 
 [sub_resource type="BoxMesh" id="MeshSeat"]
 material = SubResource("Cushion")

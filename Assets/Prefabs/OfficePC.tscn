@@ -3,16 +3,22 @@
 [ext_resource type="Shader" path="res://Assets/Shaders/OfficeMonitor.gdshader" id="monitor"]
 
 [sub_resource type="StandardMaterial3D" id="Graphite"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.075, 0.108, 0.122, 1)
 roughness = 0.59
 
 [sub_resource type="StandardMaterial3D" id="Aluminum"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.24, 0.29, 0.31, 1)
 roughness = 0.54
 
 [sub_resource type="StandardMaterial3D" id="Key"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.26, 0.31, 0.32, 1)
-roughness = 0.75
+roughness = 0.5
 
 [sub_resource type="ShaderMaterial" id="DisplayPixels"]
 shader = ExtResource("monitor")

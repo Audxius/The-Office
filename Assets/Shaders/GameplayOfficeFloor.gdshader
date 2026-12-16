@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode diffuse_toon, specular_toon;
 
 uniform vec4 base_color : source_color = vec4(0.48, 0.50, 0.46, 1.0);
 uniform float grout = 0.18;

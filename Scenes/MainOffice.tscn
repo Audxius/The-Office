@@ -23,7 +23,7 @@ background_mode = 1
 background_color = Color(0.055, 0.079, 0.106, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.90, 0.93, 1, 1)
-ambient_light_energy = 0.44
+ambient_light_energy = 0.18
 reflected_light_source = 2
 
 [sub_resource type="StyleBoxFlat" id="HUDPanel"]

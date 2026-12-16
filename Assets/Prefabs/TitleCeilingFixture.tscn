@@ -1,10 +1,14 @@
 [gd_scene format=3]
 
 [sub_resource type="StandardMaterial3D" id="Frame"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.064, 0.102, 0.107, 1)
 roughness = 0.62
 
 [sub_resource type="StandardMaterial3D" id="TubeDiffuser"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.11, 0.18, 0.19, 1)
 emission_enabled = true
 emission = Color(0.60, 0.78, 0.77, 1)

@@ -9,112 +9,166 @@
 [ext_resource type="PackedScene" path="res://Assets/Prefabs/OfficeWorkTable.tscn" id="worktable"]
 
 [sub_resource type="StandardMaterial3D" id="Concrete"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.24, 0.32, 0.34, 1)
-roughness = 0.86
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Ceiling"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.27, 0.33, 0.32, 1)
-roughness = 0.92
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Floor"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.125, 0.17, 0.172, 1)
-roughness = 0.89
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Grout"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.105, 0.145, 0.15, 1)
-roughness = 0.92
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Plaster"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.35, 0.42, 0.41, 1)
-roughness = 0.89
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Frame"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.064, 0.102, 0.107, 1)
 roughness = 0.62
 
 [sub_resource type="StandardMaterial3D" id="Trim"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.12, 0.19, 0.187, 1)
-roughness = 0.72
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Steel"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.18, 0.228, 0.22, 1)
-roughness = 0.66
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Oak"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.48, 0.29, 0.15, 1)
-roughness = 0.73
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Paper"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.76, 0.7, 0.54, 1)
-roughness = 0.83
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="PalePaper"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.88, 0.84, 0.71, 1)
-roughness = 0.81
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="PaperEdge"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.53, 0.47, 0.36, 1)
-roughness = 0.89
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="PrintInk"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.23, 0.27, 0.25, 1)
-roughness = 0.9
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="FolderRed"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.36, 0.15, 0.12, 1)
-roughness = 0.84
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="FolderOchre"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.54, 0.4, 0.19, 1)
-roughness = 0.84
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="FolderGreen"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.2, 0.32, 0.24, 1)
-roughness = 0.84
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="LampBrass"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.43, 0.3, 0.15, 1)
 roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="LampShade"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.62, 0.39, 0.17, 1)
 roughness = 0.58
 
 [sub_resource type="StandardMaterial3D" id="Ceramic"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.68, 0.74, 0.66, 1)
 roughness = 0.55
 
 [sub_resource type="StandardMaterial3D" id="Coffee"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.1, 0.058, 0.037, 1)
-roughness = 0.75
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Graphite"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.075, 0.108, 0.122, 1)
 roughness = 0.59
 
 [sub_resource type="StandardMaterial3D" id="Aluminum"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.24, 0.29, 0.31, 1)
 roughness = 0.54
 
 [sub_resource type="StandardMaterial3D" id="Cushion"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.14, 0.24, 0.25, 1)
-roughness = 0.93
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Plastic"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.41, 0.46, 0.43, 1)
-roughness = 0.72
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Roller"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.105, 0.14, 0.14, 1)
-roughness = 0.72
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="BulbGlow"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.68, 0.44, 0.17, 1)
 emission_enabled = true
 emission = Color(1, 0.65, 0.3, 1)
 emission_energy_multiplier = 1.65
 
 [sub_resource type="StandardMaterial3D" id="ExitIndicator"]
+diffuse_mode = 3
+specular_mode = 1
 shading_mode = 0
 albedo_color = Color(0.24, 0.69, 0.59, 1)
 
@@ -126,7 +180,7 @@ background_mode = 1
 background_color = Color(0.027, 0.058, 0.072, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.5, 0.68, 0.73, 1)
-ambient_light_energy = 0.42
+ambient_light_energy = 0.18
 reflected_light_source = 2
 
 [sub_resource type="BoxMesh" id="MeshFloor"]

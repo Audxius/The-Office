@@ -3,150 +3,220 @@
 [ext_resource type="Shader" path="res://Assets/Shaders/GameplayOfficeFloor.gdshader" id="tile_shader"]
 
 [sub_resource type="StandardMaterial3D" id="WallBlue"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.26, 0.37, 0.45, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="WallLight"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.6, 0.7, 0.7, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="WallCap"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.78, 0.82, 0.77, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Baseboard"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.17, 0.27, 0.34, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Glass"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.19, 0.41, 0.53, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="GlassShine"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.46, 0.71, 0.73, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Amber"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.92, 0.67, 0.36, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Oak"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.52, 0.34, 0.23, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Desktop"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.69, 0.48, 0.3, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Trim"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.23, 0.34, 0.37, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Drawer"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.39, 0.52, 0.52, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Steel"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.43, 0.55, 0.57, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="PCDark"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.14, 0.21, 0.27, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="PCScreen"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.49, 0.77, 0.71, 1)
-roughness = 0.87
+roughness = 0.5
 emission_enabled = true
 emission = Color(0.49, 0.77, 0.71, 1)
 emission_energy_multiplier = 0.13
 
 [sub_resource type="StandardMaterial3D" id="Keyboard"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.63, 0.71, 0.66, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Paper"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.91, 0.88, 0.72, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="BookRed"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.69, 0.37, 0.37, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="BookBlue"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.36, 0.58, 0.68, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="BookGreen"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.42, 0.58, 0.44, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Leaf"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.32, 0.56, 0.45, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="LeafLight"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.46, 0.69, 0.53, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Clay"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.64, 0.38, 0.28, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Soil"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.32, 0.24, 0.22, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Foam"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.75, 0.69, 0.43, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Ceramic"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.82, 0.81, 0.72, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Coffee"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.32, 0.21, 0.16, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="SofaBlue"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.31, 0.53, 0.63, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="SofaDark"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.23, 0.38, 0.47, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="SofaLight"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.47, 0.64, 0.69, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Vending"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.66, 0.38, 0.34, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Indicator"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.65, 0.86, 0.54, 1)
-roughness = 0.87
+roughness = 0.5
 emission_enabled = true
 emission = Color(0.65, 0.86, 0.54, 1)
 emission_energy_multiplier = 0.13
 
 [sub_resource type="StandardMaterial3D" id="RugEdge"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.39, 0.51, 0.48, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="ArtGold"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.84, 0.65, 0.42, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="ArtBlue"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.33, 0.56, 0.66, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="ArtPink"]
+diffuse_mode = 3
+specular_mode = 1
 albedo_color = Color(0.65, 0.46, 0.55, 1)
-roughness = 0.87
+roughness = 0.5
 
 [sub_resource type="ShaderMaterial" id="SalesFloor"]
 shader = ExtResource("tile_shader")
@@ -1785,94 +1855,6 @@ mesh = SubResource("BoxMesh78")
 position = Vector3(9, 0.025, 26.36)
 mesh = SubResource("BoxMesh78")
 
-[node name="SalesLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
-position = Vector3(12.15, 0, 7)
-
-[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/SalesLettering"]
-position = Vector3(0, 0.013, 0)
-mesh = SubResource("BoxMesh79")
-
-[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/SalesLettering"]
-position = Vector3(-0.985, 0.027, 0)
-mesh = SubResource("BoxMesh80")
-
-[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/SalesLettering"]
-position = Vector3(0.04, 0.031, 0.01)
-rotation_degrees = Vector3(-90, 0, 0)
-modulate = Color(0.96, 0.94, 0.84, 1)
-outline_size = 0
-font_size = 24
-pixel_size = 0.011
-texture_filter = 1
-text = "SALES"
-cast_shadow = 0
-
-[node name="AccountsLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
-position = Vector3(20.85, 0, 7)
-
-[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/AccountsLettering"]
-position = Vector3(0, 0.013, 0)
-mesh = SubResource("BoxMesh81")
-
-[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/AccountsLettering"]
-position = Vector3(-1.21, 0.027, 0)
-mesh = SubResource("BoxMesh82")
-
-[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/AccountsLettering"]
-position = Vector3(0.04, 0.031, 0.01)
-rotation_degrees = Vector3(-90, 0, 0)
-modulate = Color(0.96, 0.94, 0.84, 1)
-outline_size = 0
-font_size = 24
-pixel_size = 0.011
-texture_filter = 1
-text = "ACCOUNTING"
-cast_shadow = 0
-
-[node name="HRLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
-position = Vector3(11.7, 0, 14)
-
-[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HRLettering"]
-position = Vector3(0, 0.013, 0)
-mesh = SubResource("BoxMesh83")
-
-[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/HRLettering"]
-position = Vector3(-1.535, 0.027, 0)
-mesh = SubResource("BoxMesh84")
-
-[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/HRLettering"]
-position = Vector3(0.04, 0.031, 0.01)
-rotation_degrees = Vector3(-90, 0, 0)
-modulate = Color(0.96, 0.94, 0.84, 1)
-outline_size = 0
-font_size = 24
-pixel_size = 0.011
-texture_filter = 1
-text = "HUMAN RESOURCES"
-cast_shadow = 0
-
-[node name="ITLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
-position = Vector3(20.2, 0, 14)
-
-[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ITLettering"]
-position = Vector3(0, 0.013, 0)
-mesh = SubResource("BoxMesh85")
-
-[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ITLettering"]
-position = Vector3(-0.745, 0.027, 0)
-mesh = SubResource("BoxMesh86")
-
-[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/ITLettering"]
-position = Vector3(0.04, 0.031, 0.01)
-rotation_degrees = Vector3(-90, 0, 0)
-modulate = Color(0.96, 0.94, 0.84, 1)
-outline_size = 0
-font_size = 24
-pixel_size = 0.011
-texture_filter = 1
-text = "IT"
-cast_shadow = 0
-
 [node name="BreakRoomPlaque" type="Node3D" parent="Architecture/DepartmentEntrances"]
 position = Vector3(25.6, 0.79, 20.195)
 rotation_degrees = Vector3(-55, 0, 0)
@@ -1893,28 +1875,6 @@ font_size = 25
 pixel_size = 0.011
 texture_filter = 1
 text = "BREAK ROOM"
-
-[node name="ReceptionLettering" type="Node3D" parent="Architecture/DepartmentEntrances"]
-position = Vector3(14.95, 0, 19)
-
-[node name="Plate" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ReceptionLettering"]
-position = Vector3(0, 0.013, 0)
-mesh = SubResource("BoxMesh89")
-
-[node name="Stripe" type="MeshInstance3D" parent="Architecture/DepartmentEntrances/ReceptionLettering"]
-position = Vector3(-1.15, 0.027, 0)
-mesh = SubResource("BoxMesh86")
-
-[node name="Text" type="Label3D" parent="Architecture/DepartmentEntrances/ReceptionLettering"]
-position = Vector3(0.04, 0.031, 0.01)
-rotation_degrees = Vector3(-90, 0, 0)
-modulate = Color(0.96, 0.94, 0.84, 1)
-outline_size = 0
-font_size = 24
-pixel_size = 0.011
-texture_filter = 1
-text = "RECEPTION"
-cast_shadow = 0
 
 [node name="Departments" type="Node3D" parent="."]
 
