@@ -46,11 +46,16 @@ func try_step(direction: Vector2i) -> bool:
 	cell = destination
 	stepping = true
 	_play_facing(true)
+	_on_step_started()
 	# Keep both tiles reserved while the sprite crosses between them.
 	var step := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	step.tween_property(self, "global_position", grid.world_position(cell), step_seconds)
 	step.tween_callback(_finish_step)
 	return true
+
+
+func _on_step_started() -> void:
+	pass
 
 
 func turn_toward(direction: Vector2i) -> void:

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Shader" path="res://Assets/Shaders/GameplayOfficeFloor.gdshader" id="tile_shader"]
+[ext_resource type="Shader" path="res://Assets/Shaders/OfficeExteriorView.gdshader" id="city_view_shader"]
 
 [sub_resource type="StandardMaterial3D" id="WallBlue"]
 diffuse_mode = 3
@@ -37,6 +38,22 @@ diffuse_mode = 3
 specular_mode = 1
 albedo_color = Color(0.46, 0.71, 0.73, 1)
 roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="WindowGlass"]
+diffuse_mode = 3
+specular_mode = 1
+transparency = 1
+albedo_color = Color(0.48, 0.68, 0.78, 0.26)
+metallic = 0.12
+roughness = 0.16
+
+[sub_resource type="StandardMaterial3D" id="WindowGlint"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.77, 0.89, 0.96, 0.3)
+
+[sub_resource type="ShaderMaterial" id="ExteriorCityView"]
+shader = ExtResource("city_view_shader")
 
 [sub_resource type="StandardMaterial3D" id="Amber"]
 diffuse_mode = 3
@@ -398,7 +415,7 @@ material = SubResource("Baseboard")
 size = Vector3(2.65, 0.84, 0.075)
 
 [sub_resource type="BoxMesh" id="BoxMesh29"]
-material = SubResource("Glass")
+material = SubResource("WindowGlass")
 size = Vector3(2.51, 0.68, 0.028)
 
 [sub_resource type="BoxMesh" id="BoxMesh30"]
@@ -410,8 +427,24 @@ material = SubResource("Baseboard")
 size = Vector3(0.054, 0.71, 0.023)
 
 [sub_resource type="BoxMesh" id="BoxMesh32"]
-material = SubResource("GlassShine")
+material = SubResource("WindowGlint")
 size = Vector3(0.7685, 0.057, 0.024)
+
+[sub_resource type="BoxMesh" id="NorthWallWindowCap"]
+material = SubResource("WallLight")
+size = Vector3(33.34, 0.13, 0.34)
+
+[sub_resource type="BoxMesh" id="NorthWallWindowSill"]
+material = SubResource("WallLight")
+size = Vector3(33.34, 0.08, 0.34)
+
+[sub_resource type="BoxMesh" id="NorthWallWindowPier"]
+material = SubResource("WallLight")
+size = Vector3(1, 0.84, 0.34)
+
+[sub_resource type="QuadMesh" id="ExteriorCityWindow"]
+material = SubResource("ExteriorCityView")
+size = Vector2(33.34, 0.84)
 
 [sub_resource type="BoxMesh" id="BoxMesh33"]
 material = SubResource("WallCap")
@@ -1183,8 +1216,52 @@ position = Vector3(0, 0.875, 0)
 shape = SubResource("Footprint1")
 
 [node name="Panel" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+visible = false
 position = Vector3(0, 0.875, 0)
 mesh = SubResource("BoxMesh12")
+
+[node name="WindowHeader" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 1.685, 0)
+mesh = SubResource("NorthWallWindowCap")
+
+[node name="WindowSill" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(0, 0.74, 0)
+mesh = SubResource("NorthWallWindowSill")
+
+[node name="WindowPier1" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(-15.7475, 1.2, 0)
+scale = Vector3(1.845, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
+
+[node name="WindowPier2" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(-11.5, 1.2, 0)
+scale = Vector3(1.35, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
+
+[node name="WindowPier3" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(-7.5, 1.2, 0)
+scale = Vector3(1.35, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
+
+[node name="WindowPier4" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(-0.5, 1.2, 0)
+scale = Vector3(7.35, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
+
+[node name="WindowPier5" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(6.5, 1.2, 0)
+scale = Vector3(1.35, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
+
+[node name="WindowPier6" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(10.5, 1.2, 0)
+scale = Vector3(1.35, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
+
+[node name="WindowPier7" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
+position = Vector3(15.2475, 1.2, 0)
+scale = Vector3(2.845, 1, 1)
+mesh = SubResource("NorthWallWindowPier")
 
 [node name="Wainscot" type="MeshInstance3D" parent="Architecture/Exterior/NorthWall"]
 position = Vector3(0, 0.35, 0)
@@ -1409,6 +1486,11 @@ mesh = SubResource("BoxMesh31")
 [node name="Window6Reflection" type="MeshInstance3D" parent="Architecture/Exterior"]
 position = Vector3(28.364, 1.39, 0.274)
 mesh = SubResource("BoxMesh32")
+
+[node name="ExteriorCityPanorama" type="MeshInstance3D" parent="Architecture/Exterior"]
+position = Vector3(16.5, 1.2, -0.181)
+cast_shadow = 0
+mesh = SubResource("ExteriorCityWindow")
 
 [node name="EntranceLeft" type="MeshInstance3D" parent="Architecture/Exterior"]
 position = Vector3(7.46, 0.48, 26)

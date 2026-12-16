@@ -1,0 +1,2 @@
+stress_explosion.wav: "Explosion" by Slap Alert, released under CC0 1.0.
+Source: https://slapalert.com/sounds/explosion

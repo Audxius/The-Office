@@ -7,3 +7,6 @@
 [node name="Player" instance=ExtResource("character")]
 script = ExtResource("script")
 character_frames = ExtResource("player_frames")
+
+[node name="FootstepPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -15.0
