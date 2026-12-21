@@ -17,23 +17,29 @@ const UI_FONT := preload("res://Assets/Fonts/rct2.otf")
 @onready var office_music: AudioStreamPlayer = $Audio/OfficeMusic
 
 var floor_locations: Dictionary[Vector2i, String] = {}
-const SHIFT_SECONDS := 240.0
+const SHIFT_HOURS := 8.0
+const SHIFT_SECONDS := 240.0 # Eight in-game hours pass during a four-minute shift.
+const MIN_TASKS_PER_SHIFT := 5
+const STRESS_INCREASE_PER_DAY := 0.15
 const TASK_SECONDS := 32.0
 const TASK_TYPES := ["Spreadsheet Audit", "Inbox Triage", "Printer Repair", "Leave Approval", "Coworker Check-In"]
 const TASK_LABELS := ["Balance the ledger", "Sort urgent mail", "Clear the printer jam", "Review a leave request", "Get a coworker update"]
 const TASK_LOCATIONS := ["Payroll PC", "Sales PC", "IT Printer", "Benefits PC", "Coworker"]
-const TASK_CELLS := [Vector2i(25, 4), Vector2i(3, 4), Vector2i(28, 15), Vector2i(3, 13)]
 const COWORKER_NAMES := ["Huxley", "Nia", "Blaire", "Colin", "Rowan", "Jules", "Priya", "Mel", "Drew", "Mo", "Tess", "Nora"]
 const SCORE_PATH := "user://leaderboard.cfg"
 var shift_elapsed := 0.0
 var task_elapsed := 0.0
 var stress_tick_elapsed := 0.0
+var day_number := 1
+var run_total_tasks := 0
+var day_transition_active := false
 var task_department := ""
 var task_type := -1
 var completed_tasks := 0
 var coffee_breaks_left := 3
 var finished_shift := false
 var clock_label: Label
+var day_label: Label
 var objective_label: Label
 var score_label: Label
 var loop_panel: PanelContainer
@@ -41,13 +47,15 @@ var task_marker: Node3D
 var task_marker_label: Label3D
 var task_marker_beam: MeshInstance3D
 var task_nav_arrow: Node2D
-var task_arrow_caption: Label
 var task_cell := Vector2i.ZERO
 var task_world_target: Node3D
 var task_npc
 var task_rng := RandomNumberGenerator.new()
 var minigame_layer: CanvasLayer
+var pause_layer: CanvasLayer
+var pause_resume_button: Button
 var minigame_active := false
+var pause_menu_open := false
 var minigame_title: Label
 var minigame_prompt: Label
 var minigame_hint: Label
@@ -63,11 +71,13 @@ var sequence_generation := 0
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_register_floor_locations()
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	task_rng.randomize()
 	_build_loop_hud()
 	_build_minigame_ui()
+	_build_pause_menu()
 	_assign_task()
 	var settings := ConfigFile.new()
 	var music_muted := settings.load("user://settings.cfg") == OK and bool(settings.get_value("audio", "title_music_muted", false))
@@ -77,7 +87,7 @@ func _ready() -> void:
 	office_music.stream_paused = music_muted
 	player.stress_changed.connect(_on_stress_changed)
 	player.player_exploded.connect(_on_player_exploded)
-	death_retry.pressed.connect(_retry)
+	death_retry.pressed.connect(_on_primary_screen_button)
 	death_menu.pressed.connect(_main_menu)
 	_on_stress_changed(player.stress, player.maximum_stress)
 	camera_rig.position = _camera_target()
@@ -92,7 +102,7 @@ func _process(delta: float) -> void:
 		task_elapsed += delta
 	stress_tick_elapsed += delta
 	if stress_tick_elapsed >= 1.0:
-		player.change_stress(0.12 * stress_tick_elapsed)
+		player.change_stress(0.12 * stress_tick_elapsed * _stress_multiplier())
 		stress_tick_elapsed = 0.0
 	if task_elapsed >= TASK_SECONDS:
 		_fail_task()
@@ -104,11 +114,74 @@ func _process(delta: float) -> void:
 	_update_hud()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if finished_shift or player.stress_exploded or minigame_active:
+			return
+		_set_pause_menu_open(not pause_menu_open)
+		get_viewport().set_input_as_handled()
+
+
+func _build_pause_menu() -> void:
+	pause_layer = CanvasLayer.new()
+	pause_layer.name = "PauseMenu"
+	pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_layer.layer = 20
+	var shade := ColorRect.new()
+	shade.color = Color(0.015, 0.025, 0.03, 0.78)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	pause_layer.add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(220, 0)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.036, 0.077, 0.084, 0.98)
+	panel_style.border_color = Color(0.48, 0.68, 0.66, 1.0)
+	panel_style.set_border_width_all(2)
+	panel_style.content_margin_left = 12
+	panel_style.content_margin_right = 12
+	panel_style.content_margin_top = 10
+	panel_style.content_margin_bottom = 10
+	panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 7)
+	panel.add_child(stack)
+	var title := _new_hud_label("SHIFT PAUSED", 15, Color(0.82, 0.99, 0.75, 1.0))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stack.add_child(title)
+	pause_resume_button = Button.new()
+	pause_resume_button.text = "RESUME"
+	pause_resume_button.pressed.connect(_set_pause_menu_open.bind(false))
+	stack.add_child(pause_resume_button)
+	var quit_button := Button.new()
+	quit_button.text = "QUIT TO TITLE"
+	quit_button.pressed.connect(_main_menu)
+	stack.add_child(quit_button)
+	$HUD.add_child(pause_layer)
+	pause_layer.hide()
+
+
+func _set_pause_menu_open(open: bool) -> void:
+	if finished_shift or player.stress_exploded:
+		return
+	pause_menu_open = open
+	pause_layer.visible = open
+	get_tree().paused = open
+	if open:
+		pause_resume_button.grab_focus()
+	else:
+		get_viewport().gui_release_focus()
+
+
 func _build_loop_hud() -> void:
 	loop_panel = PanelContainer.new()
 	loop_panel.name = "ShiftHUD"
 	loop_panel.position = Vector2(11, 42)
-	loop_panel.custom_minimum_size = Vector2(190, 51)
+	loop_panel.custom_minimum_size = Vector2(190, 60)
 	loop_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.063, 0.112, 0.149, 0.92)
@@ -122,11 +195,13 @@ func _build_loop_hud() -> void:
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 1)
 	loop_panel.add_child(stack)
-	clock_label = _new_hud_label("9:00 AM  •  SHIFT ENDS 5:00 PM", 10, Color(0.93, 0.96, 0.89, 1))
+	clock_label = _new_hud_label("9:00 AM  •  8:00 WORK LEFT", 10, Color(0.93, 0.96, 0.89, 1))
+	day_label = _new_hud_label("DAY 1  •  QUOTA 5", 9, Color(1.0, 0.82, 0.44, 1.0))
 	objective_label = _new_hud_label("Task: ...", 10, Color(0.82, 0.99, 0.75, 1))
 	score_label = _new_hud_label("Completed 0   •   Coffee 3", 9, Color(0.68, 0.75, 0.77, 1))
 	var controls_label := _new_hud_label("WASD move  •  J action", 8, Color(0.53, 0.63, 0.65, 1))
 	stack.add_child(clock_label)
+	stack.add_child(day_label)
 	stack.add_child(objective_label)
 	stack.add_child(score_label)
 	stack.add_child(controls_label)
@@ -134,19 +209,15 @@ func _build_loop_hud() -> void:
 	task_nav_arrow = Node2D.new()
 	task_nav_arrow.name = "TaskDirectionArrow"
 	var arrow_outline := Polygon2D.new()
-	arrow_outline.polygon = PackedVector2Array([Vector2(0, -15), Vector2(-12, 12), Vector2(0, 7), Vector2(12, 12)])
-	arrow_outline.color = Color(0.08, 0.07, 0.04, 1.0)
+	arrow_outline.polygon = PackedVector2Array([Vector2(0, -19), Vector2(-15, 15), Vector2(-3, 10), Vector2(0, 13), Vector2(3, 10), Vector2(15, 15)])
+	arrow_outline.color = Color(0.055, 0.065, 0.075, 1.0)
 	task_nav_arrow.add_child(arrow_outline)
 	var arrow_fill := Polygon2D.new()
-	arrow_fill.polygon = PackedVector2Array([Vector2(0, -11), Vector2(-8, 8), Vector2(0, 4), Vector2(8, 8)])
-	arrow_fill.color = Color(1.0, 0.79, 0.13, 1.0)
+	arrow_fill.polygon = PackedVector2Array([Vector2(0, -15), Vector2(-10, 11), Vector2(-2, 7), Vector2(0, 9), Vector2(2, 7), Vector2(10, 11)])
+	arrow_fill.color = Color(1.0, 0.82, 0.12, 1.0)
 	task_nav_arrow.add_child(arrow_fill)
 	$HUD.add_child(task_nav_arrow)
-	task_arrow_caption = _new_hud_label("TASK", 8, Color(1.0, 0.86, 0.36, 1.0))
-	task_arrow_caption.position = Vector2(226, 72)
-	task_arrow_caption.size = Vector2(28, 12)
-	task_arrow_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	$HUD/Interface.add_child(task_arrow_caption)
+	$HUD.move_child(task_nav_arrow, 0)
 	_create_task_marker()
 
 
@@ -197,7 +268,7 @@ func _build_minigame_ui() -> void:
 	minigame_prompt = _new_hud_label("", 12, Color(0.95, 0.96, 0.91, 1.0))
 	minigame_prompt.custom_minimum_size = Vector2(258, 46)
 	minigame_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	minigame_hint = _new_hud_label("Use ←/→, then press J.", 9, Color(0.67, 0.76, 0.77, 1.0))
+	minigame_hint = _new_hud_label("Use A/D, then press J.", 9, Color(0.67, 0.76, 0.77, 1.0))
 	stack.add_child(minigame_title)
 	var task_card_row := HBoxContainer.new()
 	task_card_row.add_theme_constant_override("separation", 8)
@@ -278,7 +349,7 @@ func _start_minigame() -> void:
 func _show_choices(title: String, prompt: String, options: Array[String], correct_index: int) -> void:
 	minigame_title.text = title
 	minigame_prompt.text = prompt
-	minigame_hint.text = "Use ←/→, then press J."
+	minigame_hint.text = "Use A/D, then press J."
 	minigame_correct_index = correct_index
 	minigame_sequence.clear()
 	for index in range(minigame_choices.size()):
@@ -353,7 +424,7 @@ func _start_spreadsheet_task() -> void:
 func _start_inbox_task() -> void:
 	minigame_title.text = "INBOX TRIAGE"
 	minigame_prompt.text = "Sort these from most to least urgent."
-	minigame_hint.text = "Use ←/→, then press J."
+	minigame_hint.text = "Use A/D, then press J."
 	_set_task_visual("INBOX / 3 NEW", ["DAILY NEWS", "CLIENT LOCKED OUT", "PRINTER ON FIRE"], Color(1.0, 0.72, 0.34, 1.0))
 	minigame_correct_index = -2
 	minigame_sequence = [2, 1, 0]
@@ -378,14 +449,14 @@ func _start_reboot_task() -> void:
 	minigame_sequence.clear()
 	sequence_generation += 1
 	var this_sequence := sequence_generation
-	var symbols := ["↑", "→", "↓", "←"]
+	var symbols := ["W", "D", "S", "A"]
 	var shown := PackedStringArray()
 	for _index in range(4):
 		var direction := task_rng.randi_range(0, 3)
 		minigame_sequence.append(direction)
 		shown.append(symbols[direction])
 	minigame_prompt.text = "Memorize:  " + "   ".join(shown)
-	minigame_hint.text = "Then enter the sequence with the buttons."
+	minigame_hint.text = "Memorize for 4 seconds, then enter it."
 	for index in range(minigame_choices.size()):
 		var button := minigame_choices[index]
 		button.visible = true
@@ -395,10 +466,10 @@ func _start_reboot_task() -> void:
 		button.focus_neighbor_right = minigame_choices[(index + 1) % 4].get_path()
 	minigame_sequence_index = 0
 	minigame_choices[0].grab_focus()
-	await get_tree().create_timer(1.2, true).timeout
+	await get_tree().create_timer(4.0, true).timeout
 	if minigame_active and this_sequence == sequence_generation:
 		minigame_prompt.text = "Repeat the four-step sequence."
-		minigame_hint.text = "Choose a direction, then press J."
+		minigame_hint.text = "Use W/A/S/D, then press J."
 
 
 func _start_policy_task() -> void:
@@ -441,11 +512,12 @@ func _finish_minigame(won: bool) -> void:
 	minigame_result_pending = true
 	if won:
 		completed_tasks += 1
-		player.change_stress(5.0)
+		run_total_tasks += 1
+		player.change_stress(5.0 * _stress_multiplier())
 		minigame_title.text = "TASK COMPLETE"
 		minigame_prompt.text = "Done. The result has been forwarded to everyone."
 	else:
-		player.change_stress(12.0)
+		player.change_stress(12.0 * _stress_multiplier())
 		minigame_title.text = "TASK FAILED"
 		minigame_prompt.text = "A tiny mistake has generated a follow-up meeting."
 	if player.stress_exploded:
@@ -478,17 +550,17 @@ func _assign_task() -> void:
 	task_world_target = null
 	task_department = ["Accounting", "Sales", "IT", "Human Resources", "Coworker"][task_type]
 	if task_type == 0:
-		task_cell = TASK_CELLS[0]
 		task_world_target = $Set/Departments/Accounting/PayrollDesk/Visuals/Screen
+		task_cell = grid.grid_cell(task_world_target.global_position)
 	elif task_type == 1:
-		task_cell = TASK_CELLS[1]
 		task_world_target = $Set/Departments/Sales/Outbound/Visuals/Screen
+		task_cell = grid.grid_cell(task_world_target.global_position)
 	elif task_type == 2:
-		task_cell = TASK_CELLS[2]
 		task_world_target = $Set/Departments/IT/RepairBench/Visuals/OfficePrinter
+		task_cell = grid.grid_cell(task_world_target.global_position)
 	elif task_type == 3:
-		task_cell = TASK_CELLS[3]
 		task_world_target = $Set/Departments/HumanResources/BenefitsDesk/Visuals/Screen
+		task_cell = grid.grid_cell(task_world_target.global_position)
 	else:
 		var coworker_name: String = COWORKER_NAMES[task_rng.randi_range(0, COWORKER_NAMES.size() - 1)]
 		task_npc = $Grid/Actors.get_node(coworker_name)
@@ -544,6 +616,8 @@ func _update_task_marker() -> void:
 		return
 	if is_instance_valid(task_npc):
 		task_marker.global_position = Vector3(task_npc.global_position.x, 0.0, task_npc.global_position.z)
+	elif is_instance_valid(task_world_target):
+		task_marker.global_position = Vector3(task_world_target.global_position.x, 0.0, task_world_target.global_position.z)
 	else:
 		task_marker.global_position = grid.world_position(task_cell)
 
@@ -552,15 +626,13 @@ func _update_task_indicator() -> void:
 	if not is_instance_valid(task_nav_arrow) or task_type < 0:
 		return
 	var camera: Camera3D = camera_rig.get_node("Camera")
-	var player_screen := camera.unproject_position(player.global_position + Vector3(0, 1.15, 0))
 	var target_world: Vector3 = task_npc.global_position + Vector3(0, 1.15, 0) if is_instance_valid(task_npc) else task_world_target.global_position
-	var target_screen := camera.unproject_position(target_world)
-	var screen_direction := target_screen - player_screen
-	task_nav_arrow.position = player_screen - Vector2(0.0, 28.0)
-	task_arrow_caption.position = player_screen - Vector2(14.0, 43.0)
-	var found_target: bool = player.talk_target() == task_npc if is_instance_valid(task_npc) else player.cell == task_cell
+	var player_screen := camera.unproject_position(player.global_position + Vector3(0, 1.15, 0))
+	var screen_direction := camera.unproject_position(target_world) - player_screen
+	# Keep the marker just above the character and orient it toward the active task.
+	task_nav_arrow.position = player_screen - Vector2(0.0, 31.0)
+	var found_target: bool = player.talk_target() == task_npc if is_instance_valid(task_npc) else _is_at_task_station(player.cell)
 	task_nav_arrow.visible = not minigame_active and not found_target
-	task_arrow_caption.visible = task_nav_arrow.visible
 	if screen_direction.length_squared() > 0.001:
 		task_nav_arrow.rotation = screen_direction.angle() + PI * 0.5
 	_update_task_marker()
@@ -569,17 +641,34 @@ func _update_task_indicator() -> void:
 func _update_loop_hud() -> void:
 	if not is_instance_valid(clock_label):
 		return
-	var total_minutes := 9 * 60 + int(shift_elapsed / SHIFT_SECONDS * 8.0 * 60.0)
+	var total_minutes := 9 * 60 + int(shift_elapsed / SHIFT_SECONDS * SHIFT_HOURS * 60.0)
 	var hour := int(total_minutes / 60)
 	var minute := total_minutes % 60
 	var display_hour := hour % 12
 	if display_hour == 0:
 		display_hour = 12
-	clock_label.text = "%d:%02d %s  •  SHIFT ENDS 5:00 PM" % [display_hour, minute, "AM" if hour < 12 else "PM"]
+	var work_minutes_left := maxi(0, int(ceil((1.0 - shift_elapsed / SHIFT_SECONDS) * SHIFT_HOURS * 60.0)))
+	clock_label.text = "%d:%02d %s  •  %d:%02d WORK LEFT" % [display_hour, minute, "AM" if hour < 12 else "PM", int(work_minutes_left / 60), work_minutes_left % 60]
+	day_label.text = "DAY %d  •  QUOTA %d" % [day_number, _tasks_required_today()]
 	var seconds_left := maxi(0, int(ceil(TASK_SECONDS - task_elapsed)))
 	var destination: String = task_npc.npc_name if is_instance_valid(task_npc) else TASK_LOCATIONS[task_type]
 	objective_label.text = "%s: %s  •  %ds" % [destination, TASK_LABELS[task_type], seconds_left]
-	score_label.text = "Completed %d   •   Coffee %d" % [completed_tasks, coffee_breaks_left]
+	score_label.text = "Tasks %d/%d   •   Coffee %d" % [completed_tasks, _tasks_required_today(), coffee_breaks_left]
+
+
+func _tasks_required_today() -> int:
+	return MIN_TASKS_PER_SHIFT + day_number - 1
+
+
+func _stress_multiplier() -> float:
+	return 1.0 + (day_number - 1) * STRESS_INCREASE_PER_DAY
+
+
+
+func _is_at_task_station(cell: Vector2i) -> bool:
+	if task_type == 4:
+		return false
+	return Vector2(cell - task_cell).length() <= 2.5
 
 
 func try_use_action(actor: OfficeActor3D) -> bool:
@@ -592,7 +681,7 @@ func try_use_action(actor: OfficeActor3D) -> bool:
 		player.change_stress(-22.0)
 		_update_loop_hud()
 		return true
-	if cell == task_cell and task_type != 4:
+	if _is_at_task_station(cell):
 		_start_minigame()
 		return true
 	return false
@@ -614,32 +703,83 @@ func _complete_dialogue_task() -> void:
 	if task_type != 4:
 		return
 	completed_tasks += 1
-	player.change_stress(3.0)
+	run_total_tasks += 1
+	player.change_stress(3.0 * _stress_multiplier())
 	_assign_task()
 	_update_loop_hud()
 
 
 func _fail_task() -> void:
-	player.change_stress(14.0)
+	player.change_stress(14.0 * _stress_multiplier())
 	_assign_task()
 
 
 func _complete_shift() -> void:
-	finished_shift = true
-	var score := completed_tasks * 100 + int((1.0 - player.stress / player.maximum_stress) * 100.0)
-	var saved := ConfigFile.new()
-	if saved.load(SCORE_PATH) != OK:
-		saved = ConfigFile.new()
-	var previous: int = int(saved.get_value("scores", "Employee", 0))
-	if score > previous:
-		saved.set_value("scores", "Employee", score)
-		saved.save(SCORE_PATH)
-	$HUD/Interface/DeathScreen/Center/Panel/Contents/Title.text = "SHIFT COMPLETE"
-	$HUD/Interface/DeathScreen/Center/Panel/Contents/Message.text = "%d tasks finished. Final score: %d" % [completed_tasks, score]
-	death_retry.text = "WORK ANOTHER DAY"
+	task_nav_arrow.hide()
+	task_marker.hide()
+	loop_panel.hide()
+	if completed_tasks < _tasks_required_today():
+		_end_run("fired")
+		return
+	day_transition_active = true
+	$HUD/Interface/DeathScreen/Center/Panel/Contents/Title.text = "DAY %d COMPLETE" % day_number
+	$HUD/Interface/DeathScreen/Center/Panel/Contents/Message.text = "Quota met: %d/%d tasks. The next day brings more work and more pressure." % [completed_tasks, _tasks_required_today()]
+	death_retry.text = "START DAY %d" % (day_number + 1)
 	death_screen.show()
 	death_retry.grab_focus()
 	get_tree().paused = true
+
+
+func _start_next_day() -> void:
+	day_transition_active = false
+	day_number += 1
+	shift_elapsed = 0.0
+	task_elapsed = 0.0
+	stress_tick_elapsed = 0.0
+	completed_tasks = 0
+	coffee_breaks_left = 3
+	player.change_stress(-player.stress)
+	death_screen.hide()
+	loop_panel.show()
+	get_tree().paused = false
+	_assign_task()
+	_update_loop_hud()
+	_update_hud()
+
+
+func _end_run(reason: String) -> void:
+	if finished_shift:
+		return
+	finished_shift = true
+	day_transition_active = false
+	task_nav_arrow.hide()
+	task_marker.hide()
+	loop_panel.hide()
+	_save_run_record()
+	$HUD/Interface/DeathScreen/Center/Panel/Contents/Title.text = "YOU'RE FIRED" if reason == "fired" else "BURNED OUT!"
+	$HUD/Interface/DeathScreen/Center/Panel/Contents/Message.text = "Reached day %d  •  %d total tasks completed" % [day_number, run_total_tasks]
+	death_retry.text = "NEW RUN"
+	death_screen.show()
+	death_retry.grab_focus()
+	get_tree().paused = true
+
+
+func _save_run_record() -> void:
+	var saved := ConfigFile.new()
+	if saved.load(SCORE_PATH) != OK:
+		saved = ConfigFile.new()
+	var runs: Array = saved.get_value("runs", "entries", [])
+	runs.append({"days": day_number, "tasks": run_total_tasks})
+	saved.set_value("runs", "entries", runs)
+	if saved.save(SCORE_PATH) != OK:
+		push_error("Could not save leaderboard run.")
+
+
+func _on_primary_screen_button() -> void:
+	if day_transition_active:
+		_start_next_day()
+	else:
+		_retry()
 
 
 func _register_floor_locations() -> void:
@@ -672,7 +812,7 @@ func _update_hud() -> void:
 	var target: Node3D = player.talk_target()
 	var location: String = floor_locations.get(player.cell, "")
 	var coworker_task_ready: bool = task_type == 4 and target == task_npc
-	var station_task_ready: bool = task_type != 4 and player.cell == task_cell
+	var station_task_ready: bool = task_type != 4 and _is_at_task_station(player.cell)
 	talk_prompt.visible = not player.stress_exploded and not finished_shift and (target != null or station_task_ready or (location == "Break Room" and coffee_breaks_left > 0))
 	if coworker_task_ready:
 		prompt_text.text = "J  Check In"
@@ -705,14 +845,14 @@ func _on_stress_changed(value: float, maximum: float) -> void:
 func _on_player_exploded() -> void:
 	stress_label.text = "BURNED OUT!"
 	talk_prompt.hide()
+	task_nav_arrow.hide()
+	task_marker.hide()
 	var origin := camera_rig.position
 	var shake := create_tween()
 	for offset: Vector3 in [Vector3(0.30, 0.0, -0.16), Vector3(-0.27, 0.0, 0.12), Vector3(0.16, 0.0, 0.05), Vector3.ZERO]:
 		shake.tween_property(camera_rig, "position", origin + offset, 0.065)
 	await get_tree().create_timer(1.2).timeout
-	death_screen.show()
-	death_retry.grab_focus()
-	get_tree().paused = true
+	_end_run("burnout")
 
 
 func _retry() -> void:

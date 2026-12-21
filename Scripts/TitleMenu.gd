@@ -88,32 +88,34 @@ func _apply_music_state(muted: bool) -> void:
 func _show_leaderboard() -> void:
 	var saved := ConfigFile.new()
 	var rankings: Array[Dictionary] = []
-	if saved.load(LEADERBOARD_PATH) == OK and saved.has_section("scores"):
-		for player in saved.get_section_keys("scores"):
-			var score: Variant = saved.get_value("scores", player)
-			if score is int:
-				rankings.append({"player": player, "score": score})
+	if saved.load(LEADERBOARD_PATH) == OK:
+		var runs: Array = saved.get_value("runs", "entries", [])
+		for run: Variant in runs:
+			if run is Dictionary:
+				rankings.append({"days": int(run.get("days", 0)), "tasks": int(run.get("tasks", 0))})
 	rankings.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		if a.score == b.score:
-			return a.player.naturalnocasecmp_to(b.player) < 0
-		return a.score > b.score
+		if a.days == b.days:
+			return a.tasks > b.tasks
+		return a.days > b.days
 	)
 
 	scores.clear()
 	scores.set_column_title(0, "#")
-	scores.set_column_title(1, "Player")
-	scores.set_column_title(2, "Score")
+	scores.set_column_title(1, "Days")
+	scores.set_column_title(2, "Tasks")
 	scores.set_column_expand(0, false)
 	scores.set_column_custom_minimum_width(0, 26)
+	scores.set_column_expand(1, false)
+	scores.set_column_custom_minimum_width(1, 52)
 	scores.set_column_expand(2, false)
-	scores.set_column_custom_minimum_width(2, 43)
+	scores.set_column_custom_minimum_width(2, 52)
 	var root := scores.create_item()
 	for index in range(rankings.size()):
 		var entry := scores.create_item(root)
 		entry.set_text(0, str(index + 1))
 		entry.set_text_alignment(0, HORIZONTAL_ALIGNMENT_CENTER)
-		entry.set_text(1, rankings[index].player)
-		entry.set_text(2, str(rankings[index].score))
+		entry.set_text(1, str(rankings[index].days))
+		entry.set_text(2, str(rankings[index].tasks))
 		entry.set_text_alignment(2, HORIZONTAL_ALIGNMENT_RIGHT)
 
 	scores.visible = not rankings.is_empty()

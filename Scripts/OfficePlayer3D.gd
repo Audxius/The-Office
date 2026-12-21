@@ -63,11 +63,24 @@ func talk_target() -> Node3D:
 func _unhandled_input(event: InputEvent) -> void:
 	var game := get_tree().current_scene
 	if is_instance_valid(game) and game.has_method("is_minigame_active") and game.is_minigame_active():
+		if event is InputEventKey and event.pressed and not event.echo:
+			if event.physical_keycode == KEY_A or event.physical_keycode == KEY_D:
+				var focused := get_viewport().gui_get_focus_owner() as Button
+				if focused != null:
+					var direction := Vector2.LEFT if event.physical_keycode == KEY_A else Vector2.RIGHT
+					var neighbor_path := focused.get_focus_neighbor(SIDE_LEFT if direction == Vector2.LEFT else SIDE_RIGHT)
+					var neighbor := focused.get_node_or_null(neighbor_path) as Button if not neighbor_path.is_empty() else null
+					if neighbor != null and neighbor.visible and not neighbor.disabled:
+						neighbor.grab_focus()
+				get_viewport().set_input_as_handled()
+				return
 		if event.is_action_pressed("action"):
 			var focused := get_viewport().gui_get_focus_owner() as Button
 			if focused != null and not focused.disabled:
 				get_viewport().set_input_as_handled()
 				focused.pressed.emit()
+		return
+	if get_tree().paused:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := event as InputEventKey

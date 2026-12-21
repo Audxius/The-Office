@@ -231,7 +231,7 @@ offset_top = 112.0
 offset_right = 223.0
 offset_bottom = 148.0
 theme_override_colors/font_color = Color(0.68, 0.75, 0.77, 1)
-text = "No scores yet."
+text = "No runs yet."
 vertical_alignment = 1
 
 [node name="Back" type="Button" parent="Interface/Leaderboard"]
