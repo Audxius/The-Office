@@ -36,6 +36,10 @@ func _ready() -> void:
 
 	for button: Button in [play_button, leaderboard_button, exit_button, back_button, music_button]:
 		button.mouse_entered.connect(button.grab_focus)
+	exit_button.focus_neighbor_bottom = music_button.get_path()
+	music_button.focus_neighbor_top = exit_button.get_path()
+	music_button.focus_neighbor_bottom = play_button.get_path()
+	play_button.focus_neighbor_top = music_button.get_path()
 	play_button.grab_focus()
 
 
@@ -109,6 +113,8 @@ func _show_leaderboard() -> void:
 	scores.set_column_custom_minimum_width(1, 52)
 	scores.set_column_expand(2, false)
 	scores.set_column_custom_minimum_width(2, 52)
+	scores.focus_neighbor_bottom = back_button.get_path()
+	back_button.focus_neighbor_top = scores.get_path()
 	var root := scores.create_item()
 	for index in range(rankings.size()):
 		var entry := scores.create_item(root)
@@ -122,7 +128,13 @@ func _show_leaderboard() -> void:
 	empty_scores.visible = rankings.is_empty()
 	main_menu.hide()
 	leaderboard.show()
-	back_button.grab_focus()
+	if rankings.is_empty():
+		back_button.grab_focus()
+	else:
+		var first_entry := root.get_first_child()
+		if first_entry != null:
+			first_entry.select(0)
+		scores.grab_focus()
 
 
 func _close_leaderboard() -> void:

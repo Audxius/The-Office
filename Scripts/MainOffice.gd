@@ -89,6 +89,8 @@ func _ready() -> void:
 	player.player_exploded.connect(_on_player_exploded)
 	death_retry.pressed.connect(_on_primary_screen_button)
 	death_menu.pressed.connect(_main_menu)
+	death_retry.focus_neighbor_bottom = death_menu.get_path()
+	death_menu.focus_neighbor_top = death_retry.get_path()
 	_on_stress_changed(player.stress, player.maximum_stress)
 	camera_rig.position = _camera_target()
 	_update_hud()
@@ -115,6 +117,12 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not minigame_active and (pause_menu_open or death_screen.visible) and (event.is_action_pressed("action") or event.is_action_pressed("ui_accept")):
+		var focused := get_viewport().gui_get_focus_owner() as Button
+		if focused != null and not focused.disabled:
+			focused.pressed.emit()
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("ui_cancel"):
 		if finished_shift or player.stress_exploded or minigame_active:
 			return
@@ -162,6 +170,8 @@ func _build_pause_menu() -> void:
 	quit_button.pressed.connect(_main_menu)
 	stack.add_child(quit_button)
 	$HUD.add_child(pause_layer)
+	pause_resume_button.focus_neighbor_bottom = quit_button.get_path()
+	quit_button.focus_neighbor_top = pause_resume_button.get_path()
 	pause_layer.hide()
 
 
