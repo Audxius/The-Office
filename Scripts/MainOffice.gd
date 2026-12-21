@@ -27,6 +27,7 @@ const TASK_LABELS := ["Balance the ledger", "Sort urgent mail", "Clear the print
 const TASK_LOCATIONS := ["Payroll PC", "Sales PC", "IT Printer", "Benefits PC", "Coworker"]
 const COWORKER_NAMES := ["Huxley", "Nia", "Blaire", "Colin", "Rowan", "Jules", "Priya", "Mel", "Drew", "Mo", "Tess", "Nora"]
 const SCORE_PATH := "user://leaderboard.cfg"
+enum ConversationBattlePhase { INTRO, SELECT_MOVE, PLAYER_RESULT, OPPONENT_RESULT, WIN_RESULT }
 var shift_elapsed := 0.0
 var task_elapsed := 0.0
 var stress_tick_elapsed := 0.0
@@ -35,6 +36,7 @@ var run_total_tasks := 0
 var day_transition_active := false
 var task_department := ""
 var task_type := -1
+var task_deck: Array[int] = []
 var completed_tasks := 0
 var coffee_breaks_left := 3
 var finished_shift := false
@@ -52,6 +54,8 @@ var task_world_target: Node3D
 var task_npc
 var task_rng := RandomNumberGenerator.new()
 var minigame_layer: CanvasLayer
+var minigame_root: Control
+var minigame_center: CenterContainer
 var pause_layer: CanvasLayer
 var pause_resume_button: Button
 var minigame_active := false
@@ -68,6 +72,22 @@ var minigame_sequence: Array[int] = []
 var minigame_sequence_index := 0
 var minigame_result_pending := false
 var sequence_generation := 0
+var sequence_memorize_active := false
+var conversation_battle_active := false
+var conversation_tension := 100.0
+var conversation_round := 0
+var conversation_phase := ConversationBattlePhase.INTRO
+var conversation_tension_bar: ProgressBar
+var conversation_stress_bar: ProgressBar
+var conversation_battle_root: Control
+var conversation_battle_text: Label
+var conversation_battle_opponent_name: Label
+var conversation_battle_opponent_sprite: TextureRect
+var conversation_battle_player_sprite: TextureRect
+var conversation_battle_curtain: ColorRect
+var conversation_battle_intro_label: Label
+var conversation_battle_moves: Array[Button] = []
+var conversation_turn_busy := false
 
 
 func _ready() -> void:
@@ -117,6 +137,16 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if minigame_active and conversation_battle_active and event.is_action_pressed("action"):
+		var focused_battle_button := get_viewport().gui_get_focus_owner() as Button
+		if focused_battle_button != null and focused_battle_button.visible and not focused_battle_button.disabled:
+			focused_battle_button.pressed.emit()
+		else:
+			get_viewport().set_input_as_handled()
+			return
+		advance_conversation_battle()
+		get_viewport().set_input_as_handled()
+		return
 	if not minigame_active and (pause_menu_open or death_screen.visible) and (event.is_action_pressed("action") or event.is_action_pressed("ui_accept")):
 		var focused := get_viewport().gui_get_focus_owner() as Button
 		if focused != null and not focused.disabled:
@@ -127,6 +157,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		if finished_shift or player.stress_exploded or minigame_active:
 			return
 		_set_pause_menu_open(not pause_menu_open)
+		get_viewport().set_input_as_handled()
+
+
+func _input(event: InputEvent) -> void:
+	if not sequence_memorize_active:
+		return
+	var pressed_input := false
+	if event is InputEventKey:
+		pressed_input = event.pressed and not event.echo
+	elif event is InputEventJoypadButton:
+		pressed_input = event.pressed
+	if pressed_input:
+		dismiss_sequence_prompt()
 		get_viewport().set_input_as_handled()
 
 
@@ -246,19 +289,19 @@ func _build_minigame_ui() -> void:
 	minigame_layer.name = "MinigameLayer"
 	minigame_layer.layer = 5
 	minigame_layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	var root := Control.new()
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.process_mode = Node.PROCESS_MODE_ALWAYS
-	root.mouse_filter = Control.MOUSE_FILTER_STOP
-	minigame_layer.add_child(root)
+	minigame_root = Control.new()
+	minigame_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	minigame_root.process_mode = Node.PROCESS_MODE_ALWAYS
+	minigame_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	minigame_layer.add_child(minigame_root)
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0.015, 0.027, 0.034, 0.86)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(shade)
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.add_child(center)
+	minigame_root.add_child(shade)
+	minigame_center = CenterContainer.new()
+	minigame_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	minigame_root.add_child(minigame_center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(420, 176)
 	var panel_style := StyleBoxFlat.new()
@@ -270,7 +313,7 @@ func _build_minigame_ui() -> void:
 	panel_style.content_margin_top = 8
 	panel_style.content_margin_bottom = 8
 	panel.add_theme_stylebox_override("panel", panel_style)
-	center.add_child(panel)
+	minigame_center.add_child(panel)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 5)
 	panel.add_child(stack)
@@ -332,8 +375,195 @@ func _build_minigame_ui() -> void:
 		button.pressed.connect(_on_minigame_choice.bind(index))
 		minigame_buttons.add_child(button)
 		minigame_choices.append(button)
+	_build_conversation_battle_ui()
 	add_child(minigame_layer)
 	minigame_layer.hide()
+
+
+func _build_conversation_battle_ui() -> void:
+	conversation_battle_root = Control.new()
+	conversation_battle_root.name = "ConversationBattleScreen"
+	conversation_battle_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	conversation_battle_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	conversation_battle_root.hide()
+	minigame_root.add_child(conversation_battle_root)
+
+	var arena := ColorRect.new()
+	arena.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	arena.color = Color(0.52, 0.72, 0.70, 1.0)
+	conversation_battle_root.add_child(arena)
+	var back_wall := ColorRect.new()
+	back_wall.position = Vector2(0, 0)
+	back_wall.size = Vector2(480, 111)
+	back_wall.color = Color(0.57, 0.76, 0.78, 1.0)
+	conversation_battle_root.add_child(back_wall)
+	var floor_band := ColorRect.new()
+	floor_band.position = Vector2(0, 108)
+	floor_band.size = Vector2(480, 82)
+	floor_band.color = Color(0.66, 0.75, 0.55, 1.0)
+	conversation_battle_root.add_child(floor_band)
+	var foe_platform := Polygon2D.new()
+	foe_platform.polygon = _battle_oval(Vector2(366, 110), Vector2(70, 17))
+	foe_platform.color = Color(0.73, 0.82, 0.65, 1.0)
+	conversation_battle_root.add_child(foe_platform)
+	var player_platform := Polygon2D.new()
+	player_platform.polygon = _battle_oval(Vector2(116, 179), Vector2(81, 19))
+	player_platform.color = Color(0.73, 0.82, 0.65, 1.0)
+	conversation_battle_root.add_child(player_platform)
+
+	var opponent_sprite := TextureRect.new()
+	opponent_sprite.name = "OpponentSprite"
+	opponent_sprite.position = Vector2(322, 20)
+	opponent_sprite.size = Vector2(92, 92)
+	opponent_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	opponent_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	conversation_battle_root.add_child(opponent_sprite)
+	conversation_battle_opponent_sprite = opponent_sprite
+	var player_sprite_view := TextureRect.new()
+	player_sprite_view.name = "PlayerSprite"
+	player_sprite_view.position = Vector2(63, 91)
+	player_sprite_view.size = Vector2(103, 103)
+	player_sprite_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	player_sprite_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	conversation_battle_root.add_child(player_sprite_view)
+	conversation_battle_player_sprite = player_sprite_view
+
+	var foe_status := _new_battle_status_panel(Vector2(18, 14), Vector2(218, 66))
+	conversation_battle_root.add_child(foe_status)
+	var foe_stack := VBoxContainer.new()
+	foe_stack.add_theme_constant_override("separation", 3)
+	foe_status.add_child(foe_stack)
+	var foe_heading := HBoxContainer.new()
+	foe_heading.add_theme_constant_override("separation", 6)
+	foe_stack.add_child(foe_heading)
+	conversation_battle_opponent_name = _new_hud_label("COWORKER", 10, Color(0.10, 0.14, 0.17, 1.0))
+	foe_heading.add_child(conversation_battle_opponent_name)
+	foe_heading.add_child(_new_hud_label("Lv.??", 9, Color(0.10, 0.14, 0.17, 1.0)))
+	var tension_row := HBoxContainer.new()
+	tension_row.add_theme_constant_override("separation", 5)
+	foe_stack.add_child(tension_row)
+	tension_row.add_child(_new_hud_label("HP", 8, Color(0.27, 0.29, 0.18, 1.0)))
+	conversation_tension_bar = _new_battle_bar(Color(0.43, 0.78, 0.30, 1.0))
+	conversation_tension_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tension_row.add_child(conversation_tension_bar)
+	conversation_tension_bar.custom_minimum_size = Vector2(0, 10)
+	conversation_tension_bar.max_value = 100.0
+	conversation_tension_bar.value = 100.0
+
+	var player_status := _new_battle_status_panel(Vector2(231, 119), Vector2(231, 62))
+	conversation_battle_root.add_child(player_status)
+	var player_stack := VBoxContainer.new()
+	player_stack.add_theme_constant_override("separation", 3)
+	player_status.add_child(player_stack)
+	var player_heading := HBoxContainer.new()
+	player_heading.add_theme_constant_override("separation", 6)
+	player_stack.add_child(player_heading)
+	player_heading.add_child(_new_hud_label("YOU", 10, Color(0.10, 0.14, 0.17, 1.0)))
+	player_heading.add_child(_new_hud_label("Lv.01", 9, Color(0.10, 0.14, 0.17, 1.0)))
+	var stress_row := HBoxContainer.new()
+	stress_row.add_theme_constant_override("separation", 5)
+	player_stack.add_child(stress_row)
+	stress_row.add_child(_new_hud_label("HP", 8, Color(0.27, 0.29, 0.18, 1.0)))
+	conversation_stress_bar = _new_battle_bar(Color(0.43, 0.78, 0.30, 1.0))
+	conversation_stress_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	conversation_stress_bar.custom_minimum_size = Vector2(0, 10)
+	conversation_stress_bar.max_value = 100.0
+	conversation_stress_bar.value = 100.0
+	stress_row.add_child(conversation_stress_bar)
+	var stress_caption := _new_hud_label("COMPOSURE", 8, Color(0.30, 0.35, 0.31, 1.0))
+	player_stack.add_child(stress_caption)
+
+	var dialogue_panel := _new_battle_status_panel(Vector2(8, 190), Vector2(247, 74))
+	conversation_battle_root.add_child(dialogue_panel)
+	conversation_battle_text = _new_hud_label("A coworker challenges you!", 10, Color(0.10, 0.14, 0.17, 1.0))
+	conversation_battle_text.position = Vector2(11, 10)
+	conversation_battle_text.size = Vector2(222, 52)
+	conversation_battle_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_panel.add_child(conversation_battle_text)
+
+	var move_panel := _new_battle_status_panel(Vector2(263, 190), Vector2(209, 74))
+	conversation_battle_root.add_child(move_panel)
+	var move_grid := GridContainer.new()
+	move_grid.columns = 2
+	move_grid.add_theme_constant_override("h_separation", 4)
+	move_grid.add_theme_constant_override("v_separation", 3)
+	move_grid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	move_panel.add_child(move_grid)
+	var moves := ["LISTEN", "REASSURE", "BOUNDARY", "DEFLECT"]
+	for index in range(moves.size()):
+		var button := Button.new()
+		button.text = moves[index]
+		button.custom_minimum_size = Vector2(91, 27)
+		button.focus_mode = Control.FOCUS_ALL
+		button.add_theme_font_override("font", UI_FONT)
+		button.add_theme_font_size_override("font_size", 9)
+		button.add_theme_color_override("font_color", Color(0.10, 0.14, 0.17, 1.0))
+		button.add_theme_color_override("font_focus_color", Color(0.05, 0.08, 0.10, 1.0))
+		button.add_theme_stylebox_override("normal", _new_battle_button_style(false))
+		button.add_theme_stylebox_override("focus", _new_battle_button_style(true))
+		button.add_theme_stylebox_override("hover", _new_battle_button_style(true))
+		button.pressed.connect(_on_minigame_choice.bind(index))
+		move_grid.add_child(button)
+		conversation_battle_moves.append(button)
+	conversation_battle_curtain = ColorRect.new()
+	conversation_battle_curtain.name = "BattleEntryCurtain"
+	conversation_battle_curtain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	conversation_battle_curtain.color = Color(0.035, 0.06, 0.075, 1.0)
+	conversation_battle_curtain.z_index = 10
+	conversation_battle_root.add_child(conversation_battle_curtain)
+	conversation_battle_intro_label = _new_hud_label("A COWORKER CHALLENGES YOU!", 16, Color(0.96, 0.95, 0.84, 1.0))
+	conversation_battle_intro_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	conversation_battle_intro_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	conversation_battle_intro_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	conversation_battle_curtain.add_child(conversation_battle_intro_label)
+
+
+func _battle_oval(center: Vector2, radii: Vector2) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for index in range(24):
+		var angle := TAU * float(index) / 24.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	return points
+
+
+func _new_battle_status_panel(panel_position: Vector2, panel_size: Vector2) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.position = panel_position
+	panel.size = panel_size
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.96, 0.95, 0.84, 1.0)
+	style.border_color = Color(0.10, 0.14, 0.17, 1.0)
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(7)
+	style.content_margin_left = 9
+	style.content_margin_right = 9
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
+	panel.add_theme_stylebox_override("panel", style)
+	return panel
+
+
+func _new_battle_bar(fill_color: Color) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color(0.28, 0.30, 0.23, 1.0)
+	background.set_corner_radius_all(4)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	fill.set_corner_radius_all(4)
+	bar.add_theme_stylebox_override("background", background)
+	bar.add_theme_stylebox_override("fill", fill)
+	return bar
+
+
+func _new_battle_button_style(focused: bool) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.91, 0.91, 0.79, 1.0) if not focused else Color(0.79, 0.89, 0.70, 1.0)
+	style.border_color = Color(0.18, 0.23, 0.23, 1.0)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	return style
 
 
 func is_minigame_active() -> bool:
@@ -435,11 +665,26 @@ func _start_inbox_task() -> void:
 	minigame_title.text = "INBOX TRIAGE"
 	minigame_prompt.text = "Sort these from most to least urgent."
 	minigame_hint.text = "Use A/D, then press J."
-	_set_task_visual("INBOX / 3 NEW", ["DAILY NEWS", "CLIENT LOCKED OUT", "PRINTER ON FIRE"], Color(1.0, 0.72, 0.34, 1.0))
+	var emails: Array[String]
+	var inbox_rows: Array[String]
+	var priority_order: Array[int]
+	match task_rng.randi_range(0, 2):
+		0:
+			emails = ["Newsletter", "Client locked out", "Printer on fire"]
+			inbox_rows = ["DAILY NEWS", "CLIENT LOCKED OUT", "PRINTER ON FIRE"]
+			priority_order = [2, 1, 0]
+		1:
+			emails = ["Payroll mismatch", "Lunch menu", "Door alarm"]
+			inbox_rows = ["PAYROLL MISMATCH", "LUNCH MENU", "DOOR ALARM"]
+			priority_order = [2, 0, 1]
+		2:
+			emails = ["Vendor invoice", "Data breach warning", "Team birthday"]
+			inbox_rows = ["VENDOR INVOICE", "DATA BREACH", "BIRTHDAY CARD"]
+			priority_order = [1, 0, 2]
+	_set_task_visual("INBOX / 3 NEW", inbox_rows, Color(1.0, 0.72, 0.34, 1.0))
 	minigame_correct_index = -2
-	minigame_sequence = [2, 1, 0]
+	minigame_sequence = priority_order
 	minigame_sequence_index = 0
-	var emails := ["Newsletter", "Client locked out", "Printer on fire"]
 	for index in range(minigame_choices.size()):
 		var button := minigame_choices[index]
 		button.visible = index < emails.size()
@@ -451,6 +696,7 @@ func _start_inbox_task() -> void:
 
 
 func _start_reboot_task() -> void:
+	sequence_memorize_active = true
 	minigame_title.text = "IT: REBOOT THE PRINTER"
 	minigame_prompt.text = ""
 	minigame_hint.text = ""
@@ -466,30 +712,63 @@ func _start_reboot_task() -> void:
 		minigame_sequence.append(direction)
 		shown.append(symbols[direction])
 	minigame_prompt.text = "Memorize:  " + "   ".join(shown)
-	minigame_hint.text = "Memorize for 4 seconds, then enter it."
+	minigame_hint.text = "Press any key to hide the sequence."
 	for index in range(minigame_choices.size()):
 		var button := minigame_choices[index]
 		button.visible = true
-		button.disabled = false
+		button.disabled = true
 		button.text = symbols[index]
 		button.focus_neighbor_left = minigame_choices[(index + 3) % 4].get_path()
 		button.focus_neighbor_right = minigame_choices[(index + 1) % 4].get_path()
 	minigame_sequence_index = 0
-	minigame_choices[0].grab_focus()
 	await get_tree().create_timer(4.0, true).timeout
-	if minigame_active and this_sequence == sequence_generation:
-		minigame_prompt.text = "Repeat the four-step sequence."
-		minigame_hint.text = "Use W/A/S/D, then press J."
+	if minigame_active and this_sequence == sequence_generation and sequence_memorize_active:
+		dismiss_sequence_prompt()
+
+
+func dismiss_sequence_prompt() -> void:
+	if not sequence_memorize_active:
+		return
+	sequence_memorize_active = false
+	minigame_prompt.text = "Repeat the four-step sequence."
+	minigame_hint.text = "Use W/A/S/D, then press J."
+	for button: Button in minigame_choices:
+		button.disabled = false
+	if not minigame_choices.is_empty():
+		minigame_choices[0].grab_focus()
 
 
 func _start_policy_task() -> void:
+	var title := "HR: POLICY CHECK"
+	var prompt := "A coworker missed a deadline. What do you do?"
+	var options: Array[String] = ["Ask what blocked them", "Add 3 deadlines", "Schedule a sync"]
+	var correct := 0
+	var task_rows: Array[String] = ["M. SHAH  •  2 DAYS", "PTO BALANCE: 5.0", "DEADLINE: TODAY"]
+	match task_rng.randi_range(0, 2):
+		0:
+			title = "HR: POLICY CHECK"
+			prompt = "A coworker missed a deadline. What do you do?"
+			options = ["Ask what blocked them", "Add 3 deadlines", "Schedule a sync"]
+			task_rows = ["M. SHAH  •  2 DAYS", "PTO BALANCE: 5.0", "DEADLINE: TODAY"]
+		1:
+			title = "HR: TIME OFF REQUEST"
+			prompt = "A teammate needs an extra day off. What's the first step?"
+			options = ["Check the policy", "Deny it immediately", "Ask the whole team"]
+			correct = 0
+			task_rows = ["J. PARK  •  1 DAY", "COVERAGE: AVAILABLE", "REQUEST: PENDING"]
+		2:
+			title = "HR: TEAM CONFLICT"
+			prompt = "Two coworkers disagree about a handoff. What do you do?"
+			options = ["Hear both sides", "Pick your favorite", "Book a long meeting"]
+			correct = 0
+			task_rows = ["PROJECT ORCHID", "HANDOFF: DISPUTED", "DEADLINE: FRIDAY"]
 	_show_choices(
-		"HR: POLICY CHECK",
-		"A coworker missed a deadline. What do you do?",
-		["Ask what blocked them", "Add 3 deadlines", "Schedule a sync"],
-		0
+		title,
+		prompt,
+		options,
+		correct
 	)
-	_set_task_visual("LEAVE REQUEST", ["M. SHAH  •  2 DAYS", "PTO BALANCE: 5.0", "DEADLINE: TODAY"], Color(0.82, 0.99, 0.75, 1.0))
+	_set_task_visual("PEOPLE OPS", task_rows, Color(0.82, 0.99, 0.75, 1.0))
 
 
 func _on_minigame_choice(index: int) -> void:
@@ -497,6 +776,12 @@ func _on_minigame_choice(index: int) -> void:
 		return
 	if minigame_result_pending:
 		_continue_minigame()
+		return
+	if conversation_battle_active:
+		if conversation_phase == ConversationBattlePhase.SELECT_MOVE:
+			_take_conversation_turn(index)
+		else:
+			_advance_conversation_battle()
 		return
 	if minigame_correct_index >= 0:
 		_finish_minigame(index == minigame_correct_index)
@@ -516,6 +801,187 @@ func _on_minigame_choice(index: int) -> void:
 					button.grab_focus()
 		else:
 			minigame_hint.text = "Correct: %d / %d" % [minigame_sequence_index, minigame_sequence.size()]
+
+
+func _start_conversation_battle(npc) -> void:
+	conversation_battle_active = true
+	conversation_tension = 100.0
+	conversation_round = 0
+	conversation_turn_busy = true
+	minigame_result_pending = false
+	minigame_active = true
+	get_tree().paused = true
+	minigame_layer.show()
+	minigame_center.hide()
+	conversation_battle_root.show()
+	conversation_battle_opponent_name.text = npc.npc_name.to_upper()
+	conversation_battle_opponent_sprite.texture = npc.sprite.sprite_frames.get_frame_texture("idle down", 0)
+	conversation_battle_player_sprite.texture = player.sprite.sprite_frames.get_frame_texture("idle up", 0)
+	conversation_battle_text.text = "What will you say?"
+	conversation_tension_bar.value = conversation_tension
+	conversation_stress_bar.value = player.maximum_stress - player.stress
+	conversation_battle_intro_label.text = "A WILD %s APPEARED!" % npc.npc_name.to_upper()
+	conversation_battle_curtain.show()
+	conversation_battle_curtain.modulate.a = 1.0
+	conversation_battle_opponent_sprite.position = Vector2(480, 20)
+	conversation_battle_player_sprite.position = Vector2(-110, 91)
+	var moves := ["LISTEN", "REASSURE", "BOUNDARY", "DEFLECT"]
+	var horizontal_neighbors := [1, 0, 3, 2]
+	var vertical_neighbors := [2, 3, 0, 1]
+	for index in range(conversation_battle_moves.size()):
+		var button := conversation_battle_moves[index]
+		button.visible = true
+		button.disabled = false
+		button.text = moves[index]
+		button.focus_neighbor_left = conversation_battle_moves[horizontal_neighbors[index]].get_path()
+		button.focus_neighbor_right = conversation_battle_moves[horizontal_neighbors[index]].get_path()
+		button.focus_neighbor_top = conversation_battle_moves[vertical_neighbors[index]].get_path()
+		button.focus_neighbor_bottom = conversation_battle_moves[vertical_neighbors[index]].get_path()
+		button.disabled = true
+	var entry := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	entry.set_parallel(true)
+	entry.tween_property(conversation_battle_opponent_sprite, "position", Vector2(322, 20), 0.48).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	entry.tween_property(conversation_battle_player_sprite, "position", Vector2(63, 91), 0.48).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	entry.tween_property(conversation_battle_curtain, "modulate:a", 0.0, 0.62)
+	await entry.finished
+	conversation_battle_curtain.hide()
+	conversation_phase = ConversationBattlePhase.INTRO
+	conversation_battle_text.text = "A WILD %s APPEARED!\n\nJ: CONTINUE" % npc.npc_name.to_upper()
+	conversation_turn_busy = false
+	_show_conversation_battle_continue()
+
+
+func _take_conversation_turn(choice: int) -> void:
+	if conversation_turn_busy:
+		return
+	conversation_turn_busy = true
+	for button: Button in conversation_battle_moves:
+		button.disabled = true
+	conversation_round += 1
+	var tension_reduced: float = [30.0, 22.0, 40.0, 12.0][choice]
+	var immediate_stress: float = [2.0, -4.0, 7.0, -3.0][choice]
+	var move_names: Array[String] = ["LISTEN", "REASSURE", "BOUNDARY", "DEFLECT"]
+	conversation_tension = maxf(0.0, conversation_tension - tension_reduced)
+	conversation_battle_text.text = "YOU USED %s!\nCoworker tension fell by %d." % [move_names[choice], int(tension_reduced)]
+	player.change_stress(immediate_stress * _stress_multiplier())
+	conversation_stress_bar.value = player.maximum_stress - player.stress
+	var attack_tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	attack_tween.tween_property(conversation_battle_player_sprite, "position", Vector2(87, 81), 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	attack_tween.tween_property(conversation_battle_player_sprite, "position", Vector2(63, 91), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await _animate_battle_hit(conversation_battle_opponent_sprite, Vector2(-8, 0), conversation_tension_bar, conversation_tension)
+	if player.stress_exploded:
+		conversation_battle_active = false
+		conversation_turn_busy = false
+		_continue_minigame()
+		return
+	conversation_phase = ConversationBattlePhase.PLAYER_RESULT
+	conversation_turn_busy = false
+	_show_conversation_battle_continue()
+
+
+func _advance_conversation_battle() -> void:
+	if conversation_turn_busy:
+		return
+	match conversation_phase:
+		ConversationBattlePhase.INTRO:
+			conversation_phase = ConversationBattlePhase.SELECT_MOVE
+			conversation_battle_text.text = "What will you say?"
+			_show_conversation_battle_moves()
+		ConversationBattlePhase.PLAYER_RESULT:
+			if conversation_tension <= 0.0:
+				conversation_phase = ConversationBattlePhase.WIN_RESULT
+				conversation_battle_text.text = "%s is no longer tense!\n\nJ: CONTINUE" % conversation_battle_opponent_name.text.capitalize()
+				_show_conversation_battle_continue()
+			else:
+				_start_conversation_counterattack()
+		ConversationBattlePhase.OPPONENT_RESULT:
+			conversation_phase = ConversationBattlePhase.SELECT_MOVE
+			conversation_battle_text.text = "What will you say next?"
+			_show_conversation_battle_moves()
+		ConversationBattlePhase.WIN_RESULT:
+			_complete_conversation_battle()
+			minigame_result_pending = true
+			conversation_battle_text.text = "CHECK-IN COMPLETE!\n\nJ: CONTINUE"
+			_show_conversation_battle_continue()
+
+
+func advance_conversation_battle() -> void:
+	if not conversation_battle_active or conversation_turn_busy:
+		return
+	if conversation_phase == ConversationBattlePhase.SELECT_MOVE:
+		var focused := get_viewport().gui_get_focus_owner() as Button
+		var choice := conversation_battle_moves.find(focused)
+		_take_conversation_turn(maxi(choice, 0))
+	else:
+		_advance_conversation_battle()
+
+
+func _start_conversation_counterattack() -> void:
+	conversation_turn_busy = true
+	var counter_stress := (2.0 + conversation_round) * _stress_multiplier()
+	conversation_battle_text.text = "%s USED URGENT FOLLOW-UP!\nYour composure fell by %d." % [conversation_battle_opponent_name.text.to_upper(), int(counter_stress)]
+	await _animate_battle_lunge(conversation_battle_opponent_sprite, Vector2(-22, 18))
+	await _animate_battle_hit(conversation_battle_player_sprite, Vector2(8, 0), conversation_stress_bar, player.maximum_stress - player.stress - counter_stress)
+	player.change_stress(counter_stress)
+	if player.stress_exploded:
+		conversation_battle_active = false
+		conversation_turn_busy = false
+		_continue_minigame()
+		return
+	conversation_stress_bar.value = player.maximum_stress - player.stress
+	conversation_phase = ConversationBattlePhase.OPPONENT_RESULT
+	conversation_turn_busy = false
+	_show_conversation_battle_continue()
+
+
+func _show_conversation_battle_continue() -> void:
+	for index in range(conversation_battle_moves.size()):
+		var button := conversation_battle_moves[index]
+		button.visible = index == 0
+		button.disabled = index != 0
+		button.text = "CONTINUE" if index == 0 else ""
+	if not conversation_battle_moves.is_empty():
+		conversation_battle_moves[0].disabled = false
+		conversation_battle_moves[0].grab_focus()
+
+
+func _show_conversation_battle_moves() -> void:
+	var moves: Array[String] = ["LISTEN", "REASSURE", "BOUNDARY", "DEFLECT"]
+	for index in range(conversation_battle_moves.size()):
+		var button := conversation_battle_moves[index]
+		button.visible = true
+		button.disabled = false
+		button.text = moves[index]
+	conversation_battle_moves[0].grab_focus()
+
+
+func _animate_battle_lunge(actor: TextureRect, offset: Vector2) -> void:
+	var starting_position := actor.position
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(actor, "position", starting_position + offset, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(actor, "position", starting_position, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(0.34, true).timeout
+
+
+func _animate_battle_hit(actor: TextureRect, shake: Vector2, bar: ProgressBar, target_value: float) -> void:
+	var starting_position := actor.position
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(actor, "modulate", Color(1.0, 0.42, 0.37, 1.0), 0.08)
+	tween.parallel().tween_property(actor, "position", starting_position + shake, 0.06)
+	tween.parallel().tween_property(bar, "value", clampf(target_value, bar.min_value, bar.max_value), 0.28)
+	tween.tween_property(actor, "modulate", Color.WHITE, 0.08)
+	tween.parallel().tween_property(actor, "position", starting_position, 0.08)
+	await get_tree().create_timer(0.45, true).timeout
+
+
+func _complete_conversation_battle() -> void:
+	conversation_battle_active = false
+	completed_tasks += 1
+	run_total_tasks += 1
+	player.change_stress(3.0 * _stress_multiplier())
+	_assign_task()
+	_update_loop_hud()
+	_update_hud()
 
 
 func _finish_minigame(won: bool) -> void:
@@ -546,6 +1012,10 @@ func _finish_minigame(won: bool) -> void:
 func _continue_minigame() -> void:
 	minigame_result_pending = false
 	minigame_active = false
+	sequence_memorize_active = false
+	conversation_battle_active = false
+	conversation_battle_root.hide()
+	minigame_center.show()
 	minigame_layer.hide()
 	get_tree().paused = false
 	_update_hud()
@@ -553,9 +1023,14 @@ func _continue_minigame() -> void:
 
 
 func _assign_task() -> void:
-	var options: Array[int] = [0, 1, 2, 3, 4]
-	options.erase(task_type)
-	task_type = options[task_rng.randi_range(0, options.size() - 1)]
+	if task_deck.is_empty():
+		task_deck = [0, 1, 2, 3, 4]
+		task_deck.shuffle()
+		if task_deck.size() > 1 and task_deck[0] == task_type:
+			var swap := task_deck[0]
+			task_deck[0] = task_deck[1]
+			task_deck[1] = swap
+	task_type = task_deck.pop_front()
 	task_npc = null
 	task_world_target = null
 	task_department = ["Accounting", "Sales", "IT", "Human Resources", "Coworker"][task_type]
@@ -701,22 +1176,8 @@ func try_task_dialogue(target: Node3D, from: Vector2i) -> bool:
 	if task_type != 4 or target != task_npc or Dialogue.is_open():
 		return false
 	task_npc.turn_toward(from - task_npc.cell)
-	Dialogue.finished.connect(_complete_dialogue_task, CONNECT_ONE_SHOT)
-	Dialogue.talk(task_npc.npc_name, [
-		"Quick status check. Is your project still on schedule?",
-		"Great. I'll put 'yes' in the report and tell everyone we are aligned."
-	])
+	_start_conversation_battle(task_npc)
 	return true
-
-
-func _complete_dialogue_task() -> void:
-	if task_type != 4:
-		return
-	completed_tasks += 1
-	run_total_tasks += 1
-	player.change_stress(3.0 * _stress_multiplier())
-	_assign_task()
-	_update_loop_hud()
 
 
 func _fail_task() -> void:

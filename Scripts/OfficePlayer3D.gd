@@ -79,6 +79,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if focused != null and not focused.disabled:
 				get_viewport().set_input_as_handled()
 				focused.pressed.emit()
+			elif is_instance_valid(game) and game.has_method("advance_conversation_battle"):
+				get_viewport().set_input_as_handled()
+				game.advance_conversation_battle()
 		return
 	if get_tree().paused:
 		return
