@@ -28,6 +28,13 @@ func _on_step_started() -> void:
 func _physics_process(_delta: float) -> void:
 	if stress_exploded or grid == null or stepping:
 		return
+	var game := get_tree().current_scene
+	if is_instance_valid(game) and game.has_method("is_minigame_active") and game.is_minigame_active():
+		_play_facing(false)
+		return
+	if get_tree().paused:
+		_play_facing(false)
+		return
 	if Dialogue.is_open():
 		_play_facing(false)
 		return
@@ -54,6 +61,14 @@ func talk_target() -> Node3D:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var game := get_tree().current_scene
+	if is_instance_valid(game) and game.has_method("is_minigame_active") and game.is_minigame_active():
+		if event.is_action_pressed("action"):
+			var focused := get_viewport().gui_get_focus_owner() as Button
+			if focused != null and not focused.disabled:
+				get_viewport().set_input_as_handled()
+				focused.pressed.emit()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := event as InputEventKey
 		var add_stress := key.keycode == KEY_KP_ADD or key.unicode == 43 or (key.keycode == KEY_EQUAL and key.shift_pressed)
@@ -68,7 +83,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if not event.is_action_pressed("action"):
 		return
+	if Dialogue.is_open():
+		return
 	var target := talk_target()
+	if target and is_instance_valid(game) and game.has_method("try_task_dialogue") and game.try_task_dialogue(target, cell):
+		get_viewport().set_input_as_handled()
+		return
+	if is_instance_valid(game) and game.has_method("try_use_action") and game.try_use_action(self):
+		get_viewport().set_input_as_handled()
+		return
 	if target:
 		get_viewport().set_input_as_handled()
 		target.interact(cell)

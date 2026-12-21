@@ -1123,6 +1123,27 @@ size = Vector3(0.34, 0.38, 0.015)
 material = SubResource("ArtPink")
 size = Vector3(0.34, 0.38, 0.015)
 
+[sub_resource type="BoxMesh" id="ITPrinterBody"]
+material = SubResource("WallCap")
+size = Vector3(0.78, 0.48, 0.62)
+
+[sub_resource type="BoxMesh" id="ITPrinterFront"]
+material = SubResource("PCDark")
+size = Vector3(0.62, 0.15, 0.035)
+
+[sub_resource type="BoxMesh" id="ITPrinterTray"]
+material = SubResource("WallBlue")
+size = Vector3(0.55, 0.045, 0.35)
+
+[sub_resource type="BoxMesh" id="ITPrinterPaper"]
+material = SubResource("WallCap")
+size = Vector3(0.30, 0.012, 0.28)
+
+[sub_resource type="SphereMesh" id="ITPrinterWarning"]
+material = SubResource("Amber")
+radius = 0.055
+height = 0.11
+
 [node name="OfficeSet" type="Node3D"]
 
 [node name="Floors" type="Node3D" parent="."]
@@ -4143,6 +4164,29 @@ mesh = SubResource("BoxMesh136")
 position = Vector3(0.07, 0.87, 0.15)
 mesh = SubResource("BoxMesh137")
 rotation_degrees = Vector3(0, 26, 0)
+
+[node name="OfficePrinter" type="Node3D" parent="Departments/IT/RepairBench/Visuals"]
+position = Vector3(0.92, 1.05, 0.02)
+
+[node name="Body" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals/OfficePrinter"]
+mesh = SubResource("ITPrinterBody")
+
+[node name="FrontPanel" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals/OfficePrinter"]
+position = Vector3(0, -0.02, 0.327)
+mesh = SubResource("ITPrinterFront")
+
+[node name="OutputTray" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals/OfficePrinter"]
+position = Vector3(0, -0.18, 0.39)
+mesh = SubResource("ITPrinterTray")
+
+[node name="Paper" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals/OfficePrinter"]
+position = Vector3(-0.02, 0.25, 0.04)
+rotation_degrees = Vector3(-12, 0, 0)
+mesh = SubResource("ITPrinterPaper")
+
+[node name="WarningLight" type="MeshInstance3D" parent="Departments/IT/RepairBench/Visuals/OfficePrinter"]
+position = Vector3(0.25, 0.22, 0.26)
+mesh = SubResource("ITPrinterWarning")
 
 [node name="Reception" type="Node3D" parent="Departments"]
 
